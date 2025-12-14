@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人网站</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <!-- 控制栏 -->
+    <div class="controls">
+        <button id="theme-toggle" class="control-btn" aria-label="切换主题">
+            <span class="theme-icon">🌙</span>
+        </button>
+        <button id="lang-toggle" class="control-btn" aria-label="切换语言">
+            <span class="lang-text">EN</span>
+        </button>
+    </div>
+
+    <!-- 首页 - 房子场景 -->
+    <div id="home-page" class="page active">
+        <div class="house-container">
+            <div class="house" id="house">
+                <!-- 屋顶 -->
+                <div class="roof">
+                    <div class="roof-left"></div>
+                    <div class="roof-right"></div>
+                </div>
+                <!-- 墙体 -->
+                <div class="wall">
+                    <!-- 门 -->
+                    <div class="door">
+                        <div class="door-handle"></div>
+                    </div>
+                    <!-- 窗户 -->
+                    <div class="window window-left">
+                        <div class="window-cross"></div>
+                    </div>
+                    <div class="window window-right">
+                        <div class="window-cross"></div>
+                    </div>
+                </div>
+                <!-- 门前的台阶 -->
+                <div class="steps">
+                    <div class="step"></div>
+                    <div class="step"></div>
+                </div>
+            </div>
+            <p class="hint-text" data-zh="点击房子进入" data-en="Click the house to enter">点击房子进入</p>
+        </div>
+    </div>
+
+    <!-- 房间页面 - 介绍页面 -->
+    <div id="room-page" class="page">
+        <button id="back-btn" class="back-btn" aria-label="返回">
+            <span data-zh="← 返回" data-en="← Back">← 返回</span>
+        </button>
+        <div class="room-container">
+            <!-- 动漫人物 -->
+            <div class="character-container">
+                <div class="character" id="character">
+                    <!-- 头部 -->
+                    <div class="head">
+                        <div class="hair"></div>
+                        <div class="face">
+                            <div class="eye eye-left">
+                                <div class="pupil"></div>
+                            </div>
+                            <div class="eye eye-right">
+                                <div class="pupil"></div>
+                            </div>
+                            <div class="mouth"></div>
+                        </div>
+                    </div>
+                    <!-- 身体 -->
+                    <div class="body">
+                        <div class="shirt"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- 文字介绍 -->
+            <div class="intro-container">
+                <h1 class="intro-title" data-zh="关于我" data-en="About Me">关于我</h1>
+                <div class="intro-content">
+                    <p class="intro-text" data-zh="你好！欢迎来到我的个人网站。" data-en="Hello! Welcome to my personal website.">你好！欢迎来到我的个人网站。</p>
+                    <p class="intro-text" data-zh="我是一名充满热情的程序员，热爱编程和创造。" data-en="I am a passionate programmer who loves coding and creating.">我是一名充满热情的程序员，热爱编程和创造。</p>
+                    <p class="intro-text" data-zh="这个网站展示了我的一些作品和想法。" data-en="This website showcases some of my works and ideas.">这个网站展示了我的一些作品和想法。</p>
+                    <p class="intro-text" data-zh="希望你能在这里找到有趣的内容！" data-en="Hope you can find something interesting here!">希望你能在这里找到有趣的内容！</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

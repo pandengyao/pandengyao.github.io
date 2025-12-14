@@ -1,0 +1,560 @@
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* 浅色主题 */
+    --bg-color-light: #ffffff;
+    --text-color-light: #000000;
+    --house-color-light: #8B4513;
+    --roof-color-light: #CD5C5C;
+    --door-color-light: #654321;
+    --window-color-light: #87CEEB;
+    
+    /* 深色主题 */
+    --bg-color-dark: #000000;
+    --text-color-dark: #ffffff;
+    --house-color-dark: #4A2C2A;
+    --roof-color-dark: #8B0000;
+    --door-color-dark: #2C1810;
+    --window-color-dark: #1E3A5F;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color-light);
+    color: var(--text-color-light);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow: hidden;
+    height: 100vh;
+}
+
+body.dark-theme {
+    background-color: var(--bg-color-dark);
+    color: var(--text-color-dark);
+}
+
+/* 控制栏 */
+.controls {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    gap: 10px;
+}
+
+.control-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.control-btn:hover {
+    transform: scale(1.1);
+    background: rgba(128, 128, 128, 0.2);
+}
+
+/* 页面容器 */
+.page {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+.page.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 首页样式 */
+#home-page {
+    background-color: var(--bg-color-light);
+}
+
+body.dark-theme #home-page {
+    background-color: var(--bg-color-dark);
+}
+
+.house-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.house {
+    position: relative;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.house:hover {
+    animation-play-state: paused;
+    transform: translateY(-10px) scale(1.1);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* 房子结构 */
+.roof {
+    position: relative;
+    width: 0;
+    height: 0;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+.roof-left {
+    position: absolute;
+    left: -120px;
+    width: 0;
+    height: 0;
+    border-left: 120px solid transparent;
+    border-right: 120px solid var(--roof-color-light);
+    border-bottom: 100px solid var(--roof-color-light);
+    transition: border-color 0.3s ease;
+}
+
+body.dark-theme .roof-left {
+    border-right-color: var(--roof-color-dark);
+    border-bottom-color: var(--roof-color-dark);
+}
+
+.roof-right {
+    position: absolute;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 120px solid var(--roof-color-light);
+    border-right: 120px solid transparent;
+    border-bottom: 100px solid var(--roof-color-light);
+    transition: border-color 0.3s ease;
+}
+
+body.dark-theme .roof-right {
+    border-left-color: var(--roof-color-dark);
+    border-bottom-color: var(--roof-color-dark);
+}
+
+.wall {
+    position: relative;
+    width: 240px;
+    height: 180px;
+    background-color: var(--house-color-light);
+    margin-top: -1px;
+    border: 3px solid currentColor;
+    transition: background-color 0.3s ease;
+}
+
+body.dark-theme .wall {
+    background-color: var(--house-color-dark);
+}
+
+/* 门 */
+.door {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 100px;
+    background-color: var(--door-color-light);
+    border: 2px solid currentColor;
+    border-bottom: none;
+    transition: background-color 0.3s ease;
+}
+
+body.dark-theme .door {
+    background-color: var(--door-color-dark);
+}
+
+.door-handle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* 窗户 */
+.window {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: var(--window-color-light);
+    border: 3px solid currentColor;
+    transition: background-color 0.3s ease;
+}
+
+body.dark-theme .window {
+    background-color: var(--window-color-dark);
+}
+
+.window-left {
+    top: 40px;
+    left: 30px;
+}
+
+.window-right {
+    top: 40px;
+    right: 30px;
+}
+
+.window-cross {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: currentColor;
+}
+
+.window-cross::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 100%;
+    background-color: currentColor;
+}
+
+/* 台阶 */
+.steps {
+    position: relative;
+    margin-top: -1px;
+}
+
+.step {
+    width: 80px;
+    height: 15px;
+    background-color: var(--house-color-light);
+    border: 2px solid currentColor;
+    margin: 0 auto;
+    transition: background-color 0.3s ease;
+}
+
+body.dark-theme .step {
+    background-color: var(--house-color-dark);
+}
+
+.step:first-child {
+    margin-bottom: 2px;
+}
+
+.hint-text {
+    font-size: 18px;
+    opacity: 0.7;
+    animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* 房间页面样式 */
+#room-page {
+    background-color: var(--bg-color-light);
+    padding: 40px;
+}
+
+body.dark-theme #room-page {
+    background-color: var(--bg-color-dark);
+}
+
+.back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 2px solid currentColor;
+    color: inherit;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.back-btn:hover {
+    background: rgba(128, 128, 128, 0.2);
+    transform: translateX(-5px);
+}
+
+.room-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    max-width: 1200px;
+    width: 100%;
+    height: 100%;
+}
+
+/* 动漫人物 */
+.character-container {
+    flex: 0 0 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.character {
+    position: relative;
+    animation: characterAppear 1s ease-out;
+}
+
+@keyframes characterAppear {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* 头部 */
+.head {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+.hair {
+    position: absolute;
+    top: -20px;
+    left: 10px;
+    width: 100px;
+    height: 80px;
+    background-color: currentColor;
+    border-radius: 50% 50% 0 0;
+    clip-path: polygon(0% 30%, 20% 0%, 40% 10%, 60% 0%, 80% 10%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.face {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 80px;
+    height: 80px;
+    background-color: #FFDBAC;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+}
+
+/* 眼睛 */
+.eye {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: currentColor;
+    border-radius: 50%;
+    top: 35px;
+    animation: blinkEye 3s infinite;
+}
+
+.eye-left {
+    left: 25px;
+}
+
+.eye-right {
+    right: 25px;
+}
+
+.pupil {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: currentColor;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes blinkEye {
+    0%, 90%, 100% {
+        height: 12px;
+    }
+    95% {
+        height: 2px;
+    }
+}
+
+/* 嘴巴 */
+.mouth {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 10px;
+    border: 2px solid currentColor;
+    border-top: none;
+    border-radius: 0 0 20px 20px;
+}
+
+/* 身体 */
+.body {
+    position: relative;
+    margin-top: -10px;
+}
+
+.shirt {
+    width: 100px;
+    height: 120px;
+    background-color: currentColor;
+    margin: 0 auto;
+    border-radius: 50px 50px 0 0;
+    border: 2px solid currentColor;
+    position: relative;
+}
+
+.shirt::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 30px;
+    background-color: var(--bg-color-light);
+    border-radius: 50%;
+}
+
+body.dark-theme .shirt::before {
+    background-color: var(--bg-color-dark);
+}
+
+/* 介绍内容 */
+.intro-container {
+    flex: 1;
+    max-width: 600px;
+    animation: textAppear 1s ease-out 0.3s both;
+}
+
+@keyframes textAppear {
+    0% {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.intro-title {
+    font-size: 48px;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.intro-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.intro-text {
+    font-size: 20px;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .room-container {
+        flex-direction: column;
+        gap: 40px;
+        padding: 20px;
+    }
+    
+    .character-container {
+        flex: 0 0 auto;
+    }
+    
+    .intro-container {
+        max-width: 100%;
+    }
+    
+    .intro-title {
+        font-size: 36px;
+    }
+    
+    .intro-text {
+        font-size: 18px;
+    }
+    
+    .house {
+        transform: scale(0.8);
+    }
+}
+
+/* 页面切换动画 */
+.page:not(.active) {
+    display: none;
+}
+
+.page.active {
+    display: flex;
+    animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
