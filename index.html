@@ -50,14 +50,85 @@
         </div>
     </div>
 
-    <!-- 房间页面 - 介绍页面 -->
+    <!-- 房间页面 - 客厅场景 -->
     <div id="room-page" class="page">
         <button id="back-btn" class="back-btn" aria-label="返回">
             <span data-zh="← 返回" data-en="← Back">← 返回</span>
         </button>
-        <div class="room-container">
-            <!-- 动漫人物 -->
-            <div class="character-container">
+        
+        <!-- 客厅背景 -->
+        <div class="living-room">
+            <!-- 墙壁和地板 -->
+            <div class="wall-back">
+                <div class="wall-pattern"></div>
+            </div>
+            <div class="floor">
+                <div class="floor-pattern"></div>
+            </div>
+            
+            <!-- 窗户 -->
+            <div class="room-window">
+                <div class="window-curtain window-curtain-left"></div>
+                <div class="window-curtain window-curtain-right"></div>
+                <div class="window-frame">
+                    <div class="window-glass"></div>
+                    <div class="window-cross-h"></div>
+                    <div class="window-cross-v"></div>
+                    <div class="window-sill"></div>
+                </div>
+            </div>
+            
+            <!-- 装饰画 -->
+            <div class="wall-art">
+                <div class="art-frame">
+                    <div class="art-content"></div>
+                </div>
+            </div>
+            
+            <!-- 植物 -->
+            <div class="plant">
+                <div class="plant-pot"></div>
+                <div class="plant-leaves">
+                    <div class="leaf leaf-1"></div>
+                    <div class="leaf leaf-2"></div>
+                    <div class="leaf leaf-3"></div>
+                </div>
+            </div>
+            
+            <!-- 沙发 -->
+            <div class="sofa">
+                <div class="sofa-shadow"></div>
+                <div class="sofa-back">
+                    <div class="sofa-pillow sofa-pillow-left"></div>
+                    <div class="sofa-pillow sofa-pillow-right"></div>
+                </div>
+                <div class="sofa-seat">
+                    <div class="sofa-cushion sofa-cushion-left"></div>
+                    <div class="sofa-cushion sofa-cushion-right"></div>
+                </div>
+                <div class="sofa-arm sofa-arm-left"></div>
+                <div class="sofa-arm sofa-arm-right"></div>
+            </div>
+            
+            <!-- 桌子 -->
+            <div class="table">
+                <div class="table-shadow"></div>
+                <div class="table-top">
+                    <div class="table-top-pattern"></div>
+                </div>
+                <div class="table-base"></div>
+            </div>
+            
+            <!-- 台灯 -->
+            <div class="lamp">
+                <div class="lamp-base"></div>
+                <div class="lamp-pole"></div>
+                <div class="lamp-shade"></div>
+                <div class="lamp-light"></div>
+            </div>
+            
+            <!-- 动漫人物坐在沙发上 -->
+            <div class="character-sitting">
                 <div class="character" id="character">
                     <!-- 头部 -->
                     <div class="head">
@@ -78,9 +149,9 @@
                     </div>
                 </div>
             </div>
-            <!-- 文字介绍 -->
-            <div class="intro-container">
-                <h1 class="intro-title" data-zh="关于我" data-en="About Me">关于我</h1>
+            
+            <!-- 文字介绍卡片 -->
+            <div class="intro-card">
                 <div class="intro-content">
                     <p class="intro-text" data-zh="你好！欢迎来到我的个人网站。" data-en="Hello! Welcome to my personal website.">你好！欢迎来到我的个人网站。</p>
                     <p class="intro-text" data-zh="我是一名充满热情的程序员，热爱编程和创造。" data-en="I am a passionate programmer who loves coding and creating.">我是一名充满热情的程序员，热爱编程和创造。</p>
