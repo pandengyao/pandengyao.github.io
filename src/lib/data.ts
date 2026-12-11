@@ -10,6 +10,8 @@ export type Link = { label: Text; url: string; cv?: boolean };
 
 export interface Experience {
   org: L10n;
+  /** Official site of the company, linked on the website only. */
+  url?: Text;
   dept: L10n;
   role: L10n;
   start: string;
@@ -68,7 +70,11 @@ export interface CV {
   awards: { year: number; title: L10n; detail?: L10n; url?: string; cv?: boolean }[];
   education: {
     school: L10n;
+    /** Official site of the university, linked on the website only. */
+    url?: Text;
+    /** `dept` reads "college · major"; this links the college part, on the website only. */
     dept: L10n;
+    deptUrl?: Text;
     degree: L10n;
     start: string;
     end: string;

@@ -1,0 +1,26 @@
+---
+/** Links a company, university or college name to its official site; plain text when there is no URL. */
+import Icon from './Icon.astro';
+
+interface Props {
+  href?: string;
+  size?: number;
+}
+
+const { href, size = 13 } = Astro.props;
+---
+
+{
+  href ? (
+    <a href={href} class="quiet group" target="_blank" rel="noopener">
+      <slot />
+      <Icon
+        name="external"
+        size={size}
+        class="ml-1 inline-block align-[-0.08em] text-faint transition-colors group-hover:text-accent"
+      />
+    </a>
+  ) : (
+    <slot />
+  )
+}

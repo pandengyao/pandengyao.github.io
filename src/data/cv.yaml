@@ -3,6 +3,8 @@
 # Every text field is { zh, en }.
 # `cv: false` keeps an item on the website only; everything else also goes into the PDF.
 # Inline **bold** and [text](url) work in all text fields.
+# `url` (company or school) and `deptUrl` (the school's college) link to official sites on the website only;
+# they are checked by hand and never go into the PDF.
 
 basics:
   # English name only, in both languages: the Chinese name is never shown publicly.
@@ -32,14 +34,15 @@ summary:
 
 experience:
   - org: { zh: 百度, en: Baidu }
+    url: { zh: 'https://home.baidu.com/', en: 'https://ir.baidu.com/' }
     # No official English name was found for the department; this is a literal translation.
     dept: { zh: AI 计算部 · 强化学习组, en: 'Reinforcement Learning Team, AI Computing Department' }
     role: { zh: 大模型算法工程师, en: LLM Algorithm Engineer }
     start: 2025.03
     end: null
     intro:
-      zh: 大模型 RL 后训练与 RL 训练系统，参与基于 Qwen3、DeepSeek-V3/V4 系列模型的后训练。
-      en: RL post-training and RL training systems, including post-training of models built on Qwen3 and DeepSeek-V3/V4.
+      zh: 大模型 RL 后训练与 RL 训练系统，参与 Qwen3、DeepSeek-V3/V4 等开源模型的后训练。
+      en: RL post-training and RL training systems, including post-training of open-weight models such as Qwen3 and DeepSeek-V3/V4.
     projects:
       - name: { zh: Qwen3-VL 视频多模态后训练（SFT + RLVR）, en: Video post-training on Qwen3-VL (SFT + RLVR) }
         role: Owner
@@ -74,8 +77,9 @@ experience:
             en: "**Training–inference co-optimization**: W4AFP8 quantization for DeepSeek MoE, about **40%** higher decode throughput and **50%** less MoE weight memory; training-side EPLB driven by rollout expert routing (R3), about **10%** faster training; online FP8 weight updates on NVIDIA B200."
 
   - org: { zh: 小米, en: Xiaomi }
-    # "LLM Plus" is a literal translation of the team name; no official English name was found.
-    dept: { zh: AI 实验室 · 大模型 Plus, en: 'LLM Plus Team, AI Lab' }
+    url: { zh: 'https://www.mi.com/', en: 'https://www.mi.com/global/' }
+    # No official English name was found for the team (大模型 Plus); the English describes what it does (owner's choice 2026-12-11).
+    dept: { zh: AI 实验室 · 大模型 Plus, en: 'LLM Team, AI Lab' }
     role: { zh: 算法工程师, en: Algorithm Engineer }
     start: 2024.01
     end: 2025.02
@@ -93,6 +97,7 @@ experience:
 
   # English brand per Crunchbase, news coverage and the company domain senior.auto (confirmed by the owner 2026-12-11).
   - org: { zh: 斯年智驾, en: Senior Auto }
+    url: { zh: 'https://www.senior.auto/', en: 'https://www.senior.auto/en/' }
     dept: { zh: 智驾算法部, en: Autonomous Driving Algorithm Department }
     role: { zh: 算法工程师, en: Algorithm Engineer }
     start: 2022.03
@@ -131,7 +136,9 @@ experience:
             en: "**Visual localization from road markings**: where GNSS is weak in the port, matched lanes and bays to the HD map, fused multiple frames and solved the pose with Ceres; **±10 cm** longitudinal, **±5 cm** lateral, **±0.2°** heading."
 
   - org: { zh: 中航工业, en: AVIC }
+    url: { zh: 'https://www.avic.com/', en: 'https://en.avic.com/' }
     # Full English name: Aviation Industry Corporation of China. No official English name was found for the centre.
+    # The owner keeps the familiar Chinese short name 中航工业 (2026-12-11).
     dept: { zh: 信息技术中心, en: Information Technology Center }
     role: { zh: 软件开发工程师, en: Software Engineer }
     start: 2020.08
@@ -251,7 +258,10 @@ awards:
 
 education:
   - school: { zh: 北京航空航天大学, en: Beihang University }
-    dept: { zh: 仪器科学与光电工程学院 · 3D 计算机视觉, en: School of Instrumentation and Optoelectronic Engineering · 3D computer vision }
+    url: { zh: 'https://www.buaa.edu.cn/', en: 'https://ev.buaa.edu.cn/' }
+    # Major confirmed by the owner 2026-12-11; research direction in brackets.
+    dept: { zh: 仪器科学与光电工程学院 · 仪器科学与技术（3D 计算机视觉方向）, en: School of Instrumentation and Optoelectronic Engineering · Instrument Science and Technology (3D computer vision) }
+    deptUrl: { zh: 'https://yqgdxy.buaa.edu.cn/', en: 'https://ev.buaa.edu.cn/Schools___Colleges/School_of_Instrumentation_and_Optoelectronic_Engin.htm' }
     degree: { zh: 工学硕士（推荐免试）, en: M.Eng. }
     start: 2017.09
     end: 2020.06
@@ -262,7 +272,10 @@ education:
         en: "**Part recognition on point clouds**: PointNet/PointNet++ trained on point clouds simulated from CAD models, mixed with real scans in tuned proportions; accuracy on real scans rose from 80% to **99%**."
         cv: false
   - school: { zh: 南京理工大学, en: Nanjing University of Science and Technology }
+    url: { zh: 'https://www.njust.edu.cn/', en: 'https://english.njust.edu.cn/' }
     dept: { zh: 钱学森学院 · 测控技术与仪器, en: Qian Xuesen College · Measurement and Control Technology and Instrumentation }
+    # The college has a Chinese site only.
+    deptUrl: 'https://qxs.njust.edu.cn/'
     degree: { zh: 工学学士, en: B.Eng. }
     start: 2013.09
     end: 2017.06

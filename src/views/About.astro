@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import OrgLink from '../components/OrgLink.astro';
 import OpenSource from '../components/OpenSource.astro';
 import PaperList from '../components/PaperList.astro';
 import Section from '../components/Section.astro';
@@ -13,6 +14,9 @@ interface Props {
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
+// An education `dept` reads "college · major"; only the college part is linked.
+const college = (dept: string) => dept.split(' · ')[0];
+const major = (dept: string) => dept.slice(college(dept).length);
 const L = {
   experience: zh ? '工作经历' : 'Experience',
   papers: zh ? '论文' : 'Papers',
@@ -75,7 +79,9 @@ if (!zh) pdfs.reverse();
             cv.experience.map((job) => (
               <li class="py-10 first:pt-0 last:pb-0">
                 <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 class="font-serif text-[1.3125rem] font-semibold tracking-tight">{job.org[lang]}</h3>
+                  <h3 class="font-serif text-[1.3125rem] font-semibold tracking-tight">
+                    <OrgLink href={tx(job.url, lang) || undefined}>{job.org[lang]}</OrgLink>
+                  </h3>
                   <span class="meta">{period(job.start, job.end, lang)}</span>
                 </div>
                 <p class="mt-1 text-[0.9375rem] text-muted">
@@ -155,11 +161,17 @@ if (!zh) pdfs.reverse();
             cv.education.map((e) => (
               <li class="py-8 first:pt-0 last:pb-0">
                 <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 class="font-serif text-[1.3125rem] font-semibold tracking-tight">{e.school[lang]}</h3>
+                  <h3 class="font-serif text-[1.3125rem] font-semibold tracking-tight">
+                    <OrgLink href={tx(e.url, lang) || undefined}>{e.school[lang]}</OrgLink>
+                  </h3>
                   <span class="meta">{period(e.start, e.end, lang)}</span>
                 </div>
                 <p class="mt-1 text-[0.9375rem] text-muted">
-                  {e.degree[lang]} · {e.dept[lang]}
+                  {e.degree[lang]} ·{' '}
+                  <OrgLink href={tx(e.deptUrl, lang) || undefined} size={11}>
+                    {college(e.dept[lang])}
+                  </OrgLink>
+                  {major(e.dept[lang])}
                 </p>
                 {e.bullets && (
                   <ul class="cv-bullets mt-4">
