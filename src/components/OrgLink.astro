@@ -3,24 +3,34 @@
 import Icon from './Icon.astro';
 
 interface Props {
+  text: string;
   href?: string;
   size?: number;
 }
 
-const { href, size = 13 } = Astro.props;
+const { text, href, size = 13 } = Astro.props;
+// Keep the icon on the same line as the end of the name: its last word, or its last two
+// characters for a Chinese name, which has no spaces to break at.
+const cjk = /[\u3400-\u9fff]/.test(text);
+const cut = text.includes(' ') ? text.lastIndexOf(' ') + 1 : cjk ? Math.max(0, text.length - 2) : 0;
+const head = text.slice(0, cut);
+const tail = text.slice(cut);
 ---
 
 {
   href ? (
     <a href={href} class="quiet group" target="_blank" rel="noopener">
-      <slot />
-      <Icon
-        name="external"
-        size={size}
-        class="ml-1 inline-block align-[-0.08em] text-faint transition-colors group-hover:text-accent"
-      />
+      {head}
+      <span class="whitespace-nowrap">
+        {tail}
+        <Icon
+          name="external"
+          size={size}
+          class="ml-1 inline-block align-[-0.08em] text-faint transition-colors group-hover:text-accent"
+        />
+      </span>
     </a>
   ) : (
-    <slot />
+    text
   )
 }
