@@ -1,0 +1,51 @@
+# Projects page and the home page's project list (`featured: true`).
+# `repo` is used to show the live GitHub star count at build time.
+
+- name: LoongSage
+  repo: baidu-baige/LoongSage
+  role: { zh: 核心开发者, en: Core developer }
+  year: 2026
+  featured: true
+  desc:
+    zh: 面向前沿大模型的生产级 Agentic RL 训练框架：训练、Rollout、环境与 Reward 全异步解耦，附经过验证的训练配方。
+    en: A production-grade agentic RL framework for frontier LLMs, with training, rollout, environments and rewards fully decoupled and asynchronous, plus validated recipes.
+  tags: [Python, Agentic RL, Megatron-LM, SGLang]
+  links:
+    - { label: GitHub, url: "https://github.com/baidu-baige/LoongSage" }
+    - { label: { zh: 论文, en: Paper }, url: "https://arxiv.org/abs/2610.16352" }
+    - { label: { zh: 文档, en: Docs }, url: "http://docs.loongsage.org/" }
+
+- name: LLM Unpacked
+  repo: pandengyao/llm-unpacked
+  year: 2026
+  featured: true
+  desc:
+    zh: 用交互动画把大语言模型的原理拆开讲清楚的图解手册（中文）。
+    en: An interactive, illustrated guide to how large language models work (in Chinese).
+  tags: [Svelte, Astro]
+  links:
+    - { label: { zh: 在线阅读, en: Read online }, url: "/llm-unpacked/" }
+    - { label: GitHub, url: "https://github.com/pandengyao/llm-unpacked" }
+
+- name: ai-garden
+  repo: pandengyao/ai-garden
+  year: 2026
+  featured: false
+  desc:
+    zh: 我的 AI 数字花园，本站「笔记」的来源：中英逐行对照，每个数字都按原文或代码核对过。
+    en: My AI digital garden and the source of this site's notes, in line-for-line Chinese and English, with every number checked against the source or the code.
+  tags: [Markdown]
+  links:
+    - { label: { zh: 笔记, en: Notes }, url: "/notes/" }
+    - { label: GitHub, url: "https://github.com/pandengyao/ai-garden" }
+
+- name: PowerLock
+  repo: pandengyao/PowerLock
+  year: 2026
+  featured: true
+  desc:
+    zh: macOS 菜单栏小工具：插电时不锁屏、合盖继续运行，拔电后自动恢复睡眠。
+    en: A macOS menu bar tool that keeps your MacBook unlocked and running lid-closed on AC power, and lets it sleep again when unplugged.
+  tags: [Swift, macOS]
+  links:
+    - { label: GitHub, url: "https://github.com/pandengyao/PowerLock" }

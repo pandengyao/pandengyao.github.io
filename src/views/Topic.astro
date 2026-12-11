@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import NoteList from '../components/NoteList.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import { getNotes, topicNotes, type Topic } from '../lib/notes';
+import { localePath, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  topic: Topic;
+}
+
+const { lang, topic } = Astro.props;
+const notes = topicNotes(await getNotes(lang), topic.slug);
+const sections = topic.sections.map((s, i) => ({
+  name: s[lang],
+  notes: notes.filter((n) => (n.data.sectionIndex ?? 0) === i),
+}));
+---
+
+<Base lang={lang} title={topic.name[lang]} description={topic.desc[lang]}>
+  <PageHeader
+    back={{ href: localePath(lang, '/notes/'), label: t.nav.notes[lang] }}
+    title={topic.name[lang]}
+    intro={topic.desc[lang]}
+    meta={t.notesCount[lang](notes.length)}
+  />
+
+  <div class="mt-20 space-y-16 lg:space-y-20">
+    {
+      sections.map((s) => (
+        <Section title={s.name || t.allNotes[lang]}>
+          <NoteList lang={lang} notes={s.notes} showSummary />
+        </Section>
+      ))
+    }
+  </div>
+</Base>

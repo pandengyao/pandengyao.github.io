@@ -1,0 +1,88 @@
+---
+import Icon from './Icon.astro';
+import { formatStars, projects, stars, tx, type Project } from '../lib/data';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  featuredOnly?: boolean;
+  variant?: 'compact' | 'full';
+}
+
+const { lang, featuredOnly = false, variant = 'compact' } = Astro.props;
+const list: Project[] = featuredOnly ? projects.filter((p) => p.featured) : projects;
+const withStars = await Promise.all(list.map(async (p) => ({ ...p, stars: await stars(p.repo) })));
+const ext = (url: string) => (url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+---
+
+{
+  variant === 'compact' ? (
+    <ul class="divide-y divide-rule [&>li:first-child>a]:pt-0">
+      {withStars.map((p) => (
+        <li>
+          <a
+            href={p.links[0].url}
+            {...ext(p.links[0].url)}
+            class="group grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto]"
+          >
+            <span class="font-medium text-fg transition-colors group-hover:text-accent">{p.name}</span>
+            <span class="text-[0.9375rem] leading-relaxed text-muted">
+              {tx(p.desc, lang)}
+              {p.role && <span class="text-faint"> · {tx(p.role, lang)}</span>}
+            </span>
+            <span class="meta inline-flex items-center gap-1 self-start pt-[0.2rem] max-sm:hidden">
+              {p.stars != null && p.stars >= 10 ? (
+                <>
+                  <Icon name="star" size={12} />
+                  {formatStars(p.stars)}
+                </>
+              ) : (
+                p.year
+              )}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <ul class="grid gap-5 md:grid-cols-2">
+      {withStars.map((p) => (
+        <li class="group relative flex flex-col rounded-xl border border-rule bg-surface p-6 transition-colors hover:border-faint">
+          <div class="flex items-baseline justify-between gap-4">
+            <h2 class="font-serif text-[1.375rem] leading-tight font-semibold tracking-tight">
+              <a href={p.links[0].url} {...ext(p.links[0].url)} class="transition-colors group-hover:text-accent after:absolute after:inset-0 after:rounded-xl">
+                {p.name}
+              </a>
+            </h2>
+            <span class="meta inline-flex items-center gap-1.5 whitespace-nowrap">
+              {p.stars != null && p.stars >= 10 && (
+                <>
+                  <span class="inline-flex items-center gap-1">
+                    <Icon name="star" size={12} />
+                    {formatStars(p.stars)}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                </>
+              )}
+              {p.year}
+            </span>
+          </div>
+          {p.role && <p class="mt-1 text-[0.875rem] text-muted">{tx(p.role, lang)}</p>}
+          <p class="mt-3 flex-1 leading-relaxed text-fg-2">{tx(p.desc, lang)}</p>
+          <div class="relative z-10 mt-5 flex flex-wrap gap-2">
+            {p.links.map((l) => (
+              <a href={l.url} {...ext(l.url)} class="chip">
+                {tx(l.label, lang)}
+              </a>
+            ))}
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5 border-t border-rule pt-4">
+            {p.tags.map((tag) => (
+              <span class="rounded bg-bg-soft px-1.5 py-0.5 font-mono text-[0.6875rem] text-muted">{tag}</span>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

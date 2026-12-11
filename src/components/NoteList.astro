@@ -1,0 +1,50 @@
+---
+import { formatDate, type Lang } from '../i18n';
+import { displayTitle, noteUrl, topicOf, type Note } from '../lib/notes';
+
+interface Props {
+  lang: Lang;
+  notes: Note[];
+  /** Which date to show: when the note was added to the garden, or the source's date. */
+  dateField?: 'added' | 'date';
+  showTopic?: boolean;
+  showSummary?: boolean;
+}
+
+const { lang, notes, dateField = 'date', showTopic = false, showSummary = false } = Astro.props;
+---
+
+<ul class="divide-y divide-rule [&>li:first-child>a]:pt-0">
+  {
+    notes.map((n) => {
+      const d = n.data[dateField];
+      return (
+        <li>
+          <a
+            href={noteUrl(n)}
+            class:list={[
+              'group grid gap-x-5',
+              showSummary ? 'py-5' : 'py-3.5',
+              showTopic ? 'grid-cols-[3rem_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto]',
+            ]}
+          >
+            {showTopic && <span class="meta pt-[0.2rem]">{formatDate(d, lang, 'short')}</span>}
+            <span class="min-w-0">
+              <span class:list={['block leading-relaxed text-fg transition-colors group-hover:text-accent', showSummary && 'font-medium']}>
+                {displayTitle(n)}
+              </span>
+              {showSummary && n.data.summary && (
+                <span class="mt-1.5 block text-[0.875rem] leading-relaxed text-muted">{n.data.summary}</span>
+              )}
+            </span>
+            {showTopic ? (
+              <span class="pt-[0.2rem] text-[0.8125rem] whitespace-nowrap text-faint max-sm:hidden">{topicOf(n.data.topic)?.name[lang]}</span>
+            ) : (
+              <span class="meta pt-[0.2rem] whitespace-nowrap">{formatDate(d, lang)}</span>
+            )}
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>

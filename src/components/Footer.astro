@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import { cv } from '../lib/data';
+import { localePath, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+const links = [
+  { label: 'GitHub', icon: 'github', href: `https://github.com/${cv.basics.github}` },
+  { label: 'LinkedIn', icon: 'linkedin', href: `https://www.linkedin.com/in/${cv.basics.linkedin}/` },
+  { label: 'X', icon: 'x', href: `https://x.com/${cv.basics.x}` },
+  { label: 'Email', icon: 'mail', href: `mailto:${cv.basics.email}` },
+  { label: 'RSS', icon: 'rss', href: localePath(lang, '/rss.xml') },
+] as const;
+---
+
+<footer class="mt-28 border-t border-rule">
+  <div class="mx-auto grid max-w-page gap-x-10 gap-y-6 px-5 pt-10 pb-12 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+    <div class="flex items-center gap-3">
+      <span
+        class="grid size-[1.625rem] shrink-0 place-items-center rounded-[6px] bg-accent font-serif text-[0.9375rem] leading-none font-semibold text-bg"
+        aria-hidden="true">P</span
+      >
+      <p class="text-[0.875rem] leading-snug">
+        <span class="font-serif font-semibold text-fg">{t.siteName[lang]}</span>
+        <span class="text-muted"> · {cv.basics.title[lang]}</span>
+      </p>
+    </div>
+
+    <ul class="flex flex-wrap gap-x-5 gap-y-2 text-[0.875rem] text-muted">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class="quiet inline-flex items-center gap-1.5"
+              {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener me' } : {})}
+            >
+              <Icon name={l.icon} size={14} />
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="meta md:col-span-2">© {year} {t.siteName[lang]} · {t.builtWith[lang]}</p>
+  </div>
+</footer>

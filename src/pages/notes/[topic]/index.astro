@@ -1,0 +1,12 @@
+---
+import Topic from '../../../views/Topic.astro';
+import { topics } from '../../../lib/notes';
+
+export function getStaticPaths() {
+  return topics.map((topic) => ({ params: { topic: topic.slug }, props: { topic } }));
+}
+
+const { topic } = Astro.props;
+---
+
+<Topic lang="zh" topic={topic} />

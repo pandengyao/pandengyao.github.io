@@ -1,0 +1,33 @@
+---
+/**
+ * A page section. On wide screens the title sits in a left rail (sticky while
+ * the section scrolls) and the content in the column to its right; on narrow
+ * screens the title stacks above the content with a hairline.
+ */
+interface Props {
+  title: string;
+  /** Optional "see all" link shown with the title. */
+  href?: string;
+  more?: string;
+  id?: string;
+  class?: string;
+}
+
+const { title, href, more, id, class: className } = Astro.props;
+---
+
+<section id={id} class:list={['grid scroll-mt-24 gap-y-6 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-x-12', className]}>
+  <div class="flex items-baseline justify-between gap-4 border-b border-rule pb-3 lg:sticky lg:top-24 lg:block lg:self-start lg:border-0 lg:pb-0">
+    <h2 class="font-serif text-[1.1875rem] leading-snug font-semibold tracking-tight text-fg">{title}</h2>
+    {
+      href && more && (
+        <a href={href} class="quiet text-[0.8125rem] whitespace-nowrap text-muted lg:mt-1.5 lg:inline-block">
+          {more} →
+        </a>
+      )
+    }
+  </div>
+  <div class="min-w-0">
+    <slot />
+  </div>
+</section>

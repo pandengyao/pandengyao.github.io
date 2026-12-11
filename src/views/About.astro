@@ -1,0 +1,223 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import OpenSource from '../components/OpenSource.astro';
+import PaperList from '../components/PaperList.astro';
+import Section from '../components/Section.astro';
+import { cv, inline, period, tx } from '../lib/data';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const L = {
+  experience: zh ? '工作经历' : 'Experience',
+  papers: zh ? '论文' : 'Papers',
+  oss: zh ? '开源贡献' : 'Open source',
+  awards: zh ? '竞赛获奖' : 'Awards',
+  education: zh ? '教育' : 'Education',
+  skills: zh ? '技能' : 'Skills',
+  contact: zh ? '联系' : 'Contact',
+};
+const pdfs = [
+  { label: zh ? '中文简历' : 'Chinese CV', href: '/cv/pandeng-yao-cv-zh.pdf', download: 'Pandeng_Yao_简历.pdf' },
+  { label: zh ? '英文 CV' : 'English CV', href: '/cv/pandeng-yao-cv-en.pdf', download: 'Pandeng_Yao_CV.pdf' },
+];
+if (!zh) pdfs.reverse();
+---
+
+<Base lang={lang} title={t.nav.about[lang]} description={tx(cv.summary, lang).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')}>
+  <div data-pagefind-body>
+    <header class="fade-in grid gap-x-12 gap-y-8 pt-14 sm:pt-20 lg:grid-cols-[10rem_minmax(0,1fr)]">
+      <div class="lg:pt-2">
+        <img
+          src={`https://avatars.githubusercontent.com/${cv.basics.github}?s=240`}
+          alt=""
+          width="96"
+          height="96"
+          class="size-20 rounded-full border border-rule bg-surface sm:size-24"
+          loading="eager"
+        />
+      </div>
+      <div>
+        <p class="eyebrow">{cv.basics.title[lang]} · {cv.basics.location[lang]}</p>
+        <h1 class="mt-3 font-serif text-[2.5rem] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[2.875rem]">{cv.basics.name}</h1>
+        <p class="mt-6 max-w-[42rem] text-[1.0625rem] leading-[1.85] text-fg-2" set:html={inline(cv.summary, lang)} />
+
+        <div id="cv" class="mt-8 flex scroll-mt-24 flex-wrap items-center gap-3">
+          {
+            pdfs.map((p, i) => (
+              <a href={p.href} download={p.download} class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']}>
+                <Icon name="download" size={15} />
+                {p.label}
+              </a>
+            ))
+          }
+          <span class="meta ml-1">PDF · LaTeX</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="mt-24 space-y-20 sm:mt-28 lg:space-y-24">
+      <Section title={L.experience}>
+        <ol class="divide-y divide-rule">
+          {
+            cv.experience.map((job) => (
+              <li class="py-10 first:pt-0 last:pb-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 class="font-serif text-[1.3125rem] font-semibold tracking-tight">{job.org[lang]}</h3>
+                  <span class="meta">{period(job.start, job.end, lang)}</span>
+                </div>
+                <p class="mt-1 text-[0.9375rem] text-muted">
+                  {job.role[lang]} · {job.dept[lang]}
+                </p>
+                {job.intro && <p class="mt-3 leading-relaxed text-fg-2">{job.intro[lang]}</p>}
+
+                {job.bullets && (
+                  <ul class="cv-bullets mt-4">
+                    {job.bullets.map((b) => (
+                      <li set:html={inline(b, lang)} />
+                    ))}
+                  </ul>
+                )}
+
+                {job.projects?.map((proj) => (
+                  <div class="mt-7">
+                    <h4 class="flex flex-wrap items-baseline gap-x-2 font-medium text-fg">
+                      {proj.link ? (
+                        <a href={proj.link} class="link" target="_blank" rel="noopener">
+                          {proj.name[lang]}
+                        </a>
+                      ) : (
+                        proj.name[lang]
+                      )}
+                      {proj.role && <span class="rounded border border-rule px-1.5 text-[0.75rem] font-normal text-muted">{tx(proj.role, lang)}</span>}
+                    </h4>
+                    <ul class="cv-bullets mt-2.5">
+                      {proj.bullets.map((b) => (
+                        <li set:html={inline(b, lang)} />
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section title={L.papers}>
+        <PaperList lang={lang} />
+      </Section>
+
+      <Section title={L.oss}>
+        <OpenSource lang={lang} />
+      </Section>
+
+      <Section title={L.awards}>
+        <ul class="divide-y divide-rule">
+          {
+            cv.awards.map((a) => (
+              <li class="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 py-3.5 first:pt-0">
+                <span class="meta pt-[0.2rem]">{a.year}</span>
+                <span class="leading-relaxed">
+                  {a.url ? (
+                    <a href={a.url} class="link" target="_blank" rel="noopener">
+                      {a.title[lang]}
+                    </a>
+                  ) : (
+                    <span class="text-fg">{a.title[lang]}</span>
+                  )}
+                  {a.detail && <span class="mt-0.5 block text-[0.875rem] text-muted">{a.detail[lang]}</span>}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-5 text-[0.8125rem] text-faint">
+          {zh ? '带链接的奖项链接到主办方公布的获奖名单。' : 'Linked awards point to the organizer’s published results.'}
+        </p>
+      </Section>
+
+      <Section title={L.education}>
+        <ol class="divide-y divide-rule">
+          {
+            cv.education.map((e) => (
+              <li class="py-8 first:pt-0 last:pb-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 class="font-serif text-[1.3125rem] font-semibold tracking-tight">{e.school[lang]}</h3>
+                  <span class="meta">{period(e.start, e.end, lang)}</span>
+                </div>
+                <p class="mt-1 text-[0.9375rem] text-muted">
+                  {e.degree[lang]} · {e.dept[lang]}
+                </p>
+                {e.bullets && (
+                  <ul class="cv-bullets mt-4">
+                    {e.bullets.map((b) => (
+                      <li set:html={inline(b, lang)} />
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section title={L.skills}>
+        <dl class="divide-y divide-rule">
+          {
+            cv.skills.map((s) => (
+              <div class="grid gap-x-6 gap-y-1 py-3.5 first:pt-0 sm:grid-cols-[9rem_minmax(0,1fr)]">
+                <dt class="text-[0.9375rem] font-medium text-fg">{s.label[lang]}</dt>
+                <dd class="leading-relaxed text-fg-2">{s.items[lang]}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </Section>
+
+      <Section title={L.contact}>
+        <p class="leading-relaxed text-fg-2">
+          {zh ? '欢迎通过邮件联系我：' : 'The best way to reach me is email: '}
+          <a href={`mailto:${cv.basics.email}`} class="link">{cv.basics.email}</a>{zh ? '，也可以在 ' : ', or find me on '}<a
+            href={`https://www.linkedin.com/in/${cv.basics.linkedin}/`}
+            class="link"
+            target="_blank"
+            rel="noopener me">LinkedIn</a
+          >{zh ? ' 上联系。' : '.'}
+        </p>
+      </Section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .cv-bullets {
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.9688rem;
+    line-height: 1.8;
+    color: var(--fg-2);
+  }
+  .cv-bullets li {
+    position: relative;
+    padding-left: 1.1rem;
+  }
+  .cv-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0.1rem;
+    top: 0.8em;
+    width: 0.35rem;
+    height: 1px;
+    background: var(--faint);
+  }
+  .cv-bullets :global(strong) {
+    font-weight: 600;
+    color: var(--fg);
+  }
+</style>

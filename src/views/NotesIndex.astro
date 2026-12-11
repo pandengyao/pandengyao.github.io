@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import NoteList from '../components/NoteList.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import { getNotes, recentNotes, topicNotes, topics, topicUrl } from '../lib/notes';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const notes = await getNotes(lang);
+const recent = recentNotes(notes, 10);
+const total = notes.filter((n) => n.data.listed).length;
+---
+
+<Base lang={lang} title={t.nav.notes[lang]} description={t.notesIntro[lang]}>
+  <PageHeader
+    eyebrow="AI Garden"
+    title={t.nav.notes[lang]}
+    intro={t.notesIntro[lang]}
+    meta={lang === 'zh' ? `${topics.length} 个主题 · ${total} 篇笔记` : `${topics.length} topics · ${total} notes`}
+  />
+
+  <div class="mt-20 space-y-20 lg:space-y-24">
+    <Section title={t.topics[lang]}>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {
+          topics.map((topic) => (
+            <li>
+              <a
+                href={topicUrl(topic.slug, lang)}
+                class="group flex h-full flex-col rounded-xl border border-rule bg-surface px-5 py-4 transition-colors hover:border-faint"
+              >
+                <span class="flex items-baseline justify-between gap-3">
+                  <span class="font-serif text-[1.125rem] font-medium text-fg transition-colors group-hover:text-accent">{topic.name[lang]}</span>
+                  <span class="meta whitespace-nowrap">{t.notesCount[lang](topicNotes(notes, topic.slug).length)}</span>
+                </span>
+                <span class="mt-1.5 text-[0.875rem] leading-relaxed text-muted">{topic.desc[lang]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
+
+    <Section title={t.recentNotes[lang]}>
+      <NoteList lang={lang} notes={recent} dateField="added" showTopic />
+      <p class="mt-10 text-[0.8125rem] text-faint">
+        {t.notesSource[lang]}
+        <a href="https://github.com/pandengyao/ai-garden" class="quiet underline decoration-rule underline-offset-4" target="_blank" rel="noopener">
+          github.com/pandengyao/ai-garden
+        </a>
+      </p>
+    </Section>
+  </div>
+</Base>

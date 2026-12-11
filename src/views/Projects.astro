@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import OpenSource from '../components/OpenSource.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Section from '../components/Section.astro';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const intro = {
+  zh: '工作中参与的开源项目，以及业余做的小东西。',
+  en: 'Open-source work from my day job, and things I build on the side.',
+}[lang];
+---
+
+<Base lang={lang} title={t.nav.projects[lang]} description={intro}>
+  <PageHeader title={t.nav.projects[lang]} intro={intro} />
+
+  <div class="mt-16 grid gap-x-12 lg:grid-cols-[10rem_minmax(0,1fr)]" data-pagefind-body>
+    <div class="lg:col-start-2">
+      <ProjectList lang={lang} variant="full" />
+    </div>
+  </div>
+
+  <div class="mt-20 lg:mt-24">
+    <Section title={t.openSource[lang]}>
+      <OpenSource lang={lang} />
+    </Section>
+  </div>
+</Base>

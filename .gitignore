@@ -1,0 +1,23 @@
+# build output
+dist/
+.astro/
+node_modules/
+
+# ai-garden checkout (read at build time) and the notes generated from it
+.ai-garden/
+src/content/notes/
+src/data/notes-index.json
+
+# CV build artifacts
+cv/build/
+public/cv/
+
+# private drafts, never committed
+drafts/
+
+.env
+.env.production
+.DS_Store
+.idea/
+npm-debug.log*
+.claude/

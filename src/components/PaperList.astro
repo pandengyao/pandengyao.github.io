@@ -1,0 +1,135 @@
+---
+import { cv, tx } from '../lib/data';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const me = 'Pandeng Yao';
+---
+
+<ol class="space-y-12">
+  {
+    cv.papers.map((p) => {
+      const main = p.links[0]?.url;
+      const others = p.authors.filter((a) => a !== 'LoongSage Team');
+      const m = p.media;
+      return (
+        <li class:list={['grid gap-x-8', m && 'sm:grid-cols-[minmax(0,1fr)_12.5rem] sm:grid-rows-[auto_1fr]']}>
+          <div class="min-w-0 sm:col-start-1 sm:row-start-1">
+            <p class="meta">
+              {p.year} · {p.venue}
+            </p>
+            <h3 class="mt-1.5 font-serif text-[1.1875rem] leading-snug font-medium text-fg">
+              {main ? (
+                <a href={main} target="_blank" rel="noopener" class="quiet">
+                  {p.title}
+                </a>
+              ) : (
+                p.title
+              )}
+            </h3>
+
+            <div class="mt-2 text-[0.875rem] leading-relaxed text-muted">
+              {p.collapse ? (
+                <details class="group">
+                  <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    LoongSage Team ·{' '}
+                    {lang === 'zh' ? `${others.length} 位作者，含 ` : `${others.length} authors incl. `}
+                    <strong class="font-medium text-fg">{me}</strong>
+                    <span class="ml-1 whitespace-nowrap text-faint group-open:hidden">{lang === 'zh' ? '展开' : 'show all'} ↓</span>
+                  </summary>
+                  <p class="mt-2 text-[0.8125rem]">
+                    {others.map((a, i) => (
+                      <>
+                        {a === me ? <strong class="font-medium text-fg">{a}</strong> : a}
+                        {i < others.length - 1 && ', '}
+                      </>
+                    ))}
+                  </p>
+                </details>
+              ) : (
+                <p>
+                  {p.authors.map((a, i) => (
+                    <>
+                      {a === me ? <strong class="font-medium text-fg">{a}</strong> : a}
+                      {i < p.authors.length - 1 && ', '}
+                    </>
+                  ))}
+                </p>
+              )}
+              {p.note && <p class="mt-0.5 text-fg-2">{tx(p.note, lang)}</p>}
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              {p.links.map((l) => (
+                <a href={l.url} target="_blank" rel="noopener" class="chip">
+                  {tx(l.label, lang)}
+                </a>
+              ))}
+              <button type="button" class="chip" data-copy={p.bibtex} data-copied={t.copied[lang]}>
+                BibTeX
+              </button>
+            </div>
+          </div>
+
+          {m && (
+            <a
+              href={m.src}
+              target="_blank"
+              rel="noopener"
+              class="mt-5 block self-start overflow-hidden rounded-lg border border-rule bg-figure transition-colors hover:border-faint sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:mt-0"
+              title={lang === 'zh' ? '查看原图' : 'View full size'}
+            >
+              <picture>
+                {m.still && <source media="(prefers-reduced-motion: reduce)" srcset={m.still} />}
+                <img
+                  src={m.src}
+                  width={m.width}
+                  height={m.height}
+                  alt={tx(m.alt, lang)}
+                  loading="lazy"
+                  decoding="async"
+                  class:list={[
+                    'h-auto w-full cursor-zoom-in sm:aspect-[16/10] dark:brightness-[0.88]',
+                    m.fit === 'cover' ? 'sm:object-cover' : 'sm:object-contain sm:p-1.5',
+                  ]}
+                  style={m.position ? `object-position: ${m.position}` : undefined}
+                />
+              </picture>
+            </a>
+          )}
+
+          {m && (
+            <p class="mt-2.5 text-[0.8125rem] leading-relaxed text-faint sm:col-start-1 sm:row-start-2 sm:mt-4">
+              {tx(m.caption, lang)}
+              {m.credit && (
+                <>
+                  {lang === 'zh' ? '来源：' : ' Source: '}<a
+                    href={m.credit.url}
+                    target="_blank"
+                    rel="noopener"
+                    class="link">{m.credit.label}</a
+                  >{lang === 'zh' ? `（${m.credit.license} 许可）。` : ` (${m.credit.license}).`}
+                </>
+              )}
+            </p>
+          )}
+        </li>
+      );
+    })
+  }
+</ol>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(btn.dataset.copy!);
+      btn.textContent = btn.dataset.copied!;
+      setTimeout(() => (btn.textContent = label), 1500);
+    });
+  });
+</script>

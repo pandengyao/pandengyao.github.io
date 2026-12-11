@@ -1,0 +1,273 @@
+# Single source for the About page and the PDF CV (scripts/build-cv.mjs).
+#
+# Every text field is { zh, en }.
+# `cv: false` keeps an item on the website only; everything else also goes into the PDF.
+# Inline **bold** and [text](url) work in all text fields.
+
+basics:
+  # English name only, in both languages: the Chinese name is never shown publicly.
+  name: Pandeng Yao
+  title: { zh: 大模型算法工程师, en: LLM Algorithm Engineer }
+  tagline: Co-evolving with Algorithms.
+  # One-line research focus for the home page, taken from the summary below.
+  focus: { zh: LLM 后训练 · Agentic RL · RL 训练系统, en: LLM post-training · Agentic RL · RL training systems }
+  location: { zh: 北京, en: Beijing }
+  email: pandeng.yao@outlook.com
+  website: https://pandengyao.github.io
+  github: pandengyao
+  linkedin: pandeng-yao-142858a9
+  x: MrFrankYao
+
+summary:
+  zh: >-
+    大模型算法工程师，在百度 AI 计算部强化学习组做 LLM 后训练（RLVR、Agentic RL）和 RL 训练系统，是开源 Agentic RL 框架 [LoongSage](https://github.com/baidu-baige/LoongSage) 的核心开发者。此前在小米做大模型的端侧量化与部署，在斯年智驾做自动驾驶的感知、定位与车端推理部署。算法和系统两头都做过：从数据、Reward 到训练框架，从量化、推理优化到上线部署。
+  en: >-
+    LLM algorithm engineer on Baidu's AI Computing reinforcement learning team, working on LLM post-training (RLVR, agentic RL) and RL training systems. Core developer of [LoongSage](https://github.com/baidu-baige/LoongSage), an open-source agentic RL framework. Previously did on-device LLM quantization at Xiaomi and perception, localization and on-vehicle inference for autonomous port trucks at Sinian, so I work on both algorithms (data, rewards, training) and systems (training frameworks, quantization, inference).
+
+experience:
+  - org: { zh: 百度, en: Baidu }
+    dept: { zh: AI 计算部 · 强化学习组, en: AI Computing Dept. · Reinforcement Learning Team }
+    role: { zh: 大模型算法工程师, en: LLM Algorithm Engineer }
+    start: 2025.03
+    end: null
+    intro:
+      zh: 大模型 RL 后训练与 RL 训练系统，参与 Qwen3、DeepSeek-V3/V4 系列模型的后训练。
+      en: RL post-training and RL training systems; contributed to post-training of Qwen3 and DeepSeek-V3/V4.
+    projects:
+      - name: { zh: Qwen3-VL 视频多模态后训练（SFT + RLVR）, en: Qwen3-VL video post-training (SFT + RLVR) }
+        role: Owner
+        bullets:
+          - zh: "**数据与训练方案**：构建视频分割与理解任务数据（样本清洗、难例构造），设计 SFT → RLVR 两阶段训练方案。"
+            en: "**Data and recipe**: built video segmentation and understanding data (cleaning, hard-example construction) and designed a two-stage SFT → RLVR recipe."
+          - zh: "**Reward 设计**：基于任务正确性、格式约束与分割 / 理解质量设计多维可验证 Reward；针对长视频、目标遗漏、时序错误与格式异常等 Bad Case 做归因分析，迭代 Reward 规则与训练样本分布。"
+            en: "**Rewards**: designed multi-dimensional verifiable rewards from task correctness, format constraints and segmentation/understanding quality; traced bad cases (long videos, missed objects, temporal errors, malformed output) to their causes and iterated on reward rules and the sample mix."
+          - zh: "**效果**：视频理解准确率 SFT 后约 63%，经 RLVR 提升至约 **72%（+9pt）**，复杂场景成功率与稳定性同步提升。"
+            en: "**Result**: video understanding accuracy went from about 63% after SFT to about **72% after RLVR (+9 pt)**, with higher success rate and stability in complex scenes."
+      - name: { zh: Agentic CUDA Kernel RL, en: Agentic RL for CUDA kernel generation }
+        role: Owner
+        bullets:
+          - zh: "**任务建模**：将 CUDA Kernel 生成建模为多轮 Coding Agent RL 任务，模型调用编译 / 执行工具，依据真实的编译、数值校验与性能反馈多轮修改代码。"
+            en: "**Task design**: framed CUDA kernel generation as multi-turn coding-agent RL; the model calls compile and run tools and revises its code over several turns from real compiler, numerical-check and performance feedback."
+          - zh: "**层级式可验证 Reward**：按「编译通过 → 数值正确 → 性能（Latency / Speedup）」逐级计分，只对通过正确性校验的 Kernel 给性能奖励，并惩罚超时、非法输出与异常执行，抑制 reward hacking。"
+            en: "**Tiered verifiable reward**: scored compile → numerically correct → performance (latency/speedup) in order, gave performance reward only to kernels that pass the correctness check, and penalized timeouts, invalid output and crashes to curb reward hacking."
+          - zh: "**数据与训练效率**：基于 Bad Case 调整数据分布，按难度做 Curriculum Learning；结合 Partial Rollout 与异步 Reward 缓解长尾轨迹阻塞，有效 Reward 样本吞吐提升约 **60%+**。"
+            en: "**Data and throughput**: reshaped the data mix from bad cases and added a difficulty curriculum; Partial Rollout plus asynchronous rewards removed long-tail trajectory stalls and raised effective reward-sample throughput by about **60%+**."
+      - name: { zh: Speculative Decoding Draft 模型训练, en: Draft-model training for speculative decoding }
+        role: Owner
+        bullets:
+          - zh: 针对 Draft 与 Target 的分布偏差和多步误差累积，改进 Draft 模型结构与训练目标，迭代 EAGLE、DFlash、JetSpec、DSpark 等方案，提升 Draft 准确率与接受长度；联合调优 Tree 宽度 / 深度与验证开销以提升吞吐。
+            en: Reworked the draft architecture and training objective against draft–target mismatch and multi-step error accumulation, iterating on EAGLE, DFlash, JetSpec and DSpark-style designs to raise acceptance length; tuned tree width/depth against verification cost.
+      - name: { zh: RL 训练系统 LoongSage, en: LoongSage RL training system }
+        role: { zh: 核心研发, en: Core developer }
+        link: https://github.com/baidu-baige/LoongSage
+        bullets:
+          - zh: "**全异步 RL 训练**：训练、Rollout、环境、Reward 异步解耦，实现 Partial Rollout、Token-in-Token-out（保证训练与采样的 token 一致）、权重异步更新与 Trajectory 断点恢复，支撑长轨迹 Agentic RL。"
+            en: "**Fully asynchronous RL**: decoupled training, rollout, environments and rewards; implemented Partial Rollout, token-in-token-out (identical tokens for sampling and training), asynchronous weight updates and trajectory checkpoint/resume for long-horizon agentic RL."
+          - zh: "**训推协同优化**：DeepSeek MoE W4Afp8 量化，Decode 吞吐提升约 **40%**、MoE 权重显存降低约 **50%**；基于 Rollout 专家路由（R3）的训练侧 EPLB，训练效率提升约 **10%**；B200 上的 FP8 在线权重更新。"
+            en: "**Training–inference co-optimization**: W4Afp8 quantization for DeepSeek MoE, about **40%** higher decode throughput and **50%** less MoE weight memory; training-side EPLB driven by rollout expert routing (R3), about **10%** faster training; online FP8 weight updates on B200."
+
+  - org: { zh: 小米, en: Xiaomi }
+    dept: { zh: AI 实验室 · 大模型 Plus, en: AI Lab · LLM Plus }
+    role: { zh: 算法工程师, en: Algorithm Engineer }
+    start: 2024.01
+    end: 2025.02
+    intro:
+      zh: 大模型与多模态模型的端侧量化压缩和部署。
+      en: Quantization, compression and on-device deployment of LLMs and multimodal models.
+    bullets:
+      - zh: "**大模型量化压缩**：对 Llama2-7B、LLaVA1.5、MiLM 完成 PTQ（Per-Channel、AdaRound）与 MHA→SHA、MLP→Conv 等结构改写，部署到 Qualcomm NPU，Llama2-7B 在 SM8750 上达到 **12+ token/s**。"
+        en: "**LLM quantization**: PTQ (per-channel, AdaRound) plus graph rewrites (MHA→SHA, MLP→Conv) for Llama2-7B, LLaVA1.5 and MiLM, deployed on Qualcomm NPUs; Llama2-7B runs at **12+ tokens/s** on SM8750."
+      - zh: "**Qwen2-VL 动态分辨率 ViT 端侧方案**：W8A16 量化、Attention Mask / RoPE 离线化与在线特征压缩（特征压缩 75%，余弦相似度 >99.99%），推理延迟降到 **200ms**，端云传输带宽降低约 **75%**。"
+        en: "**On-device Qwen2-VL dynamic-resolution ViT**: W8A16 quantization, offline attention masks and RoPE, and online feature compression (75% smaller, cosine similarity >99.99%); latency down to **200 ms** and device–cloud bandwidth down about **75%**."
+      - zh: "**多模态大模型服务部署**：用 Triton Inference Server 部署小米 CVLM 多模态大模型，调优服务参数后推理吞吐提升 **2–3 倍**。"
+        en: "**Multimodal model serving**: deployed Xiaomi's CVLM multimodal model on Triton Inference Server; tuning the serving parameters raised throughput **2–3×**."
+        cv: false
+
+  - org: { zh: 斯年智驾, en: Sinian Zhijia }
+    dept: { zh: 智驾算法部, en: Autonomous Driving Algorithms }
+    role: { zh: 算法工程师, en: Algorithm Engineer }
+    start: 2022.03
+    end: 2023.12
+    intro:
+      zh: 港口 L4 无人集卡的感知与高精定位，负责算法从训练到 NVIDIA Orin 车端部署的全链路。
+      en: Perception and high-precision localization for L4 autonomous port trucks, from model training to deployment on NVIDIA Orin.
+    projects:
+      - name: { zh: 车端推理部署与优化, en: On-vehicle inference and optimization }
+        role: Owner
+        bullets:
+          - zh: "**量化与精度**：将自研车道线模型经 ONNX → TensorRT 部署到 Orin，满足车端实时运行要求；FP16 / INT8 量化（INT8 用校准集校准），逐层对齐 PyTorch 与 TensorRT 的输出，掉点的层回退 FP16，形成混合精度方案。"
+            en: "**Quantization and accuracy**: shipped our lane model to Orin via ONNX → TensorRT within the vehicle's real-time budget; FP16/INT8 quantization with INT8 calibration, layer-by-layer comparison of PyTorch and TensorRT outputs, and FP16 fallback for layers that lost accuracy (mixed precision)."
+          - zh: "**模型适配与 Engine 构建**：ONNX 导出，适配 TensorRT 不支持的算子；调优动态 shape profile、workspace、tactic 等构建参数；模型轻量化以满足车端实时性。"
+            en: "**Model export and engine build**: ONNX export with workarounds for operators TensorRT lacks; tuned dynamic-shape profiles, workspace and tactics; slimmed the model to fit the real-time budget."
+            cv: false
+          - zh: "**推理性能**：图像预处理、IPM 和聚类后处理迁移到 GPU；CUDA Stream + 多线程异步流水线，让采集、推理、后处理重叠执行；显存启动时预分配并复用，利用 Orin 统一内存零拷贝，减少 Host 与 Device 间拷贝；用 Nsight Systems / trtexec 定位瓶颈。"
+            en: "**Inference performance**: moved preprocessing, IPM and clustering post-processing to the GPU; overlapped capture, inference and post-processing with CUDA streams and worker threads; preallocated and reused device memory and used Orin's unified memory for zero-copy transfers; profiled with Nsight Systems and trtexec."
+          - zh: "**GPU 调度与工程交付**：多个模型共享 Orin GPU 时的优先级与资源调度；x86 交叉编译、打包部署到车端；推理耗时 / 帧率 / 显存监控告警；模型或代码更新后用录制数据自动跑精度与性能回归。"
+            en: "**GPU scheduling and delivery**: priorities and resource scheduling for several models sharing the Orin GPU; cross-compiling on x86 and packaging for the vehicle; latency, frame-rate and memory monitoring with alerts; automatic accuracy and performance regression on recorded data after every model or code change."
+      - name: { zh: 低延迟多源融合定位系统, en: Low-latency multi-sensor fusion localization }
+        bullets:
+          - zh: 融合 MEMS IMU、轮速计、RTK-GNSS（自建基站，Ntrip C/S 架构）、激光与视觉定位，C++ / ROS 实时运行在 Orin 上；全局定位精度 **±5cm**，长期稳定运行，已部署于多个港口。
+            en: Fuses MEMS IMU, wheel odometry, RTK-GNSS (own base station, Ntrip client/server), lidar and visual localization in real time with C++/ROS on Orin; **±5 cm** global accuracy, long-term stable, deployed at several ports.
+          - zh: "**数据接入与同步**：串口 / UDP 多路传感器接入，epoll 事件驱动 + 多线程；PPS / gPTP 时间同步，多传感器按时间戳对齐。"
+            en: "**Sensor I/O and sync**: serial/UDP sensor input with epoll and worker threads; PPS/gPTP time sync and timestamp alignment across sensors."
+          - zh: "**延迟与稳定性**：端到端延迟优化；故障告警与溯源；在线 / 离线 / 仿真三种运行模式，配合数据录制与回放工具复现现场问题。"
+            en: "**Latency and reliability**: end-to-end latency work; fault alerts and tracing; online, offline and simulation modes, with recording and replay tools to reproduce field issues."
+            cv: false
+      - name: { zh: 感知与视觉定位算法, en: Perception and visual localization }
+        role: Owner
+        bullets:
+          - zh: "**车道线与贝位检测**：负责数据构建与模型训练；LaneNet 实例分割 + Embedding 聚类，经 IPM 投影到车体坐标系后 RANSAC 拟合。"
+            en: "**Lane and bay detection**: built the data and trained the models; LaneNet instance segmentation with embedding clustering, IPM projection into the vehicle frame and RANSAC fitting."
+          - zh: "**基于地面标志的视觉定位**：港区 GNSS 信号弱时，将车道线、贝位与高精地图匹配，多帧时序融合后用 Ceres 非线性优化求解位姿，精度纵向 **±10cm**、横向 **±5cm**、航向 **±0.2°**。"
+            en: "**Visual localization from road markings**: where GNSS is weak inside the port, matched lanes and bays against the HD map, fused several frames and solved the pose with Ceres; **±10 cm** longitudinal, **±5 cm** lateral, **±0.2°** heading."
+
+  - org: { zh: 中航工业, en: AVIC }
+    dept: { zh: 信息技术中心, en: Information Technology Center }
+    role: { zh: 软件开发工程师, en: Software Engineer }
+    start: 2020.08
+    end: 2022.03
+    intro:
+      zh: 工业 CAX 软件研发（C++）。
+      en: Industrial CAX software (C++).
+    bullets:
+      - zh: CATIA 二次开发与插件开发；参与自研 CAX 软件的架构、引擎与插件开发：2D / 3D 对象拖拽与智能放置、电气仿真，COM 组件接口、对象树、状态机与撤销 / 重做。
+        en: CATIA extensions and plug-ins; architecture, engine and plug-ins for an in-house CAX application, including 2D/3D drag-and-drop with smart placement, electrical simulation, COM interfaces, an object tree, state machines and undo/redo.
+        cv: false
+
+papers:
+  - id: loongsage2026
+    title: "LoongSage: A Production-Grade, High-Efficiency Agentic RL Framework for Frontier LLMs with Validated Recipes"
+    authors: [LoongSage Team, Bowei Song, Caiwei Zhao, Chuwen Liu, Dechuang Gu, Dong Fang, Feiyu Xie, Huaiyu Li, Hui Zhang, Jian Tian, Jian Wang, Jie Zhao, Liguang Li, Maoyun Wang, Meiyan Yang, Minghan Zhu, Pai Liu, Pandeng Yao, Renbao Tian, Ru Yang, Shuai Jia, Shuai Tan, Shuailong Li, Shuliang Li, Teng Jin, Tianze Yang, Wenbo Cui, Wenjing Bai, Wenkang Wu, Xiaowei Jiang, Xiaoyi Dong, Yanpeng Wang, Yanwen Wang, Yaohui Ma, Yawen Wang, Yihang Zhang, Yingjie Yan, Zhanbiao Lian, Zhenyu Lu, Zhida Hu, Zhihui Hao, Zhihui Hu, Zhiwen Xiao, Zhiyi Gao, Zhongwei Qi, Zhuangzhuang Wu, Ziqian Liu, Ziyue Zheng]
+    collapse: true
+    venue: arXiv preprint
+    year: 2026
+    note: { zh: 核心开发者；作者按字母排序, en: Core developer; authors in alphabetical order }
+    links:
+      - { label: arXiv, url: "https://arxiv.org/abs/2610.16352" }
+      # cv: false: the PDF links the repo from the LoongSage project under Experience instead.
+      - { label: { zh: 代码, en: Code }, url: "https://github.com/baidu-baige/LoongSage", cv: false }
+      - { label: { zh: 文档, en: Docs }, url: "http://docs.loongsage.org/" }
+    # Architecture diagram from the LoongSage repo (Apache-2.0); licence next to the file in public/papers/.
+    media:
+      src: /papers/loongsage-architecture.webp
+      width: 1704
+      height: 923
+      alt:
+        zh: LoongSage 架构图：SingleController、AgenticFlow、Megatron 训练 Worker、Transfer Mesh 与 SGLang Rollout Worker
+        en: "LoongSage architecture: SingleController, AgenticFlow, Megatron training workers, Transfer Mesh and SGLang rollout workers"
+      caption:
+        zh: LoongSage 架构：SingleController 统筹训练与 Rollout；AgenticFlow 与任意 Agent 多轮交互并收集轨迹；Transfer Mesh 把权重从 Megatron 训练端同步到 SGLang Rollout 端。
+        en: "LoongSage architecture: a SingleController drives training and rollout; AgenticFlow runs multi-turn interaction with any agent and collects trajectories; Transfer Mesh syncs weights from the Megatron trainers to the SGLang rollout workers."
+      credit: { label: baidu-baige/LoongSage, url: "https://github.com/baidu-baige/LoongSage", license: Apache-2.0 }
+    bibtex: |-
+      @misc{loongsage2026,
+        title         = {LoongSage: A Production-Grade, High-Efficiency Agentic RL Framework for Frontier LLMs with Validated Recipes},
+        author        = {{LoongSage Team}},
+        year          = {2026},
+        eprint        = {2610.16352},
+        archivePrefix = {arXiv},
+        primaryClass  = {cs.LG},
+        url           = {https://arxiv.org/abs/2610.16352}
+      }
+  - id: li2019automatic
+    title: Automatic dimension inspection of industrial parts based on 3D point cloud
+    authors: [Xudong Li, Pandeng Yao, Hongzhi Jiang, Huijie Zhao]
+    venue: Proc. SPIE 11205, icOPEN 2019
+    year: 2019
+    note: { zh: 口头报告, en: Oral }
+    links:
+      - { label: DOI, url: "https://doi.org/10.1117/12.2548067" }
+      - { label: { zh: 代码, en: Code }, url: "https://github.com/pandengyao/PointCloudDim" }
+      - { label: { zh: CAD 插件, en: CAD plugin }, url: "https://github.com/pandengyao/Dimension" }
+    # Third-party animation (MIT); licence next to the file in public/papers/.
+    media:
+      src: /papers/icp-bunny-registration.webp
+      still: /papers/icp-bunny-registration-still.webp
+      width: 900
+      height: 313
+      fit: cover
+      position: 4% 50%
+      alt:
+        zh: Stanford Bunny 的 ICP 配准动画：点到点与点到面 ICP 从 40° 初始误差开始收敛，右侧为旋转误差曲线
+        en: ICP registration of the Stanford Bunny from a 40° start, point-to-point and point-to-plane side by side, with the rotation error curve
+      caption:
+        zh: ICP 配准示意：Stanford Bunny 从 40° 初始误差开始，点到点与点到面 ICP 的收敛过程。
+        en: "ICP registration on the Stanford Bunny from a 40° start: point-to-point vs point-to-plane."
+      credit: { label: samehaisaa/Mesh-Cloud-Toolkit, url: "https://github.com/samehaisaa/Mesh-Cloud-Toolkit", license: MIT }
+    bibtex: |-
+      @inproceedings{li2019automatic,
+        title     = {Automatic dimension inspection of industrial parts based on 3D point cloud},
+        author    = {Li, Xudong and Yao, Pandeng and Jiang, Hongzhi and Zhao, Huijie},
+        booktitle = {Seventh International Conference on Optical and Photonic Engineering (icOPEN 2019)},
+        series    = {Proc. SPIE},
+        volume    = {11205},
+        year      = {2019},
+        doi       = {10.1117/12.2548067}
+      }
+
+opensource:
+  - repo: NVIDIA/Megatron-LM
+    name: Megatron-LM
+    pr: 4222
+    status: open
+    title: { zh: 修复分布式优化器 dp_zero Checkpoint 加载时 store_param_remainders 的 int16 dtype 断言, en: "Fix the int16 dtype assertion for store_param_remainders when loading dp_zero checkpoints" }
+  - repo: sgl-project/sglang
+    name: SGLang
+    pr: 8247
+    status: merged
+    title: { zh: DeepSeek-R1 W4A8 支持 DeepEP normal 模式, en: "DeepSeek-R1 W4A8 support for DeepEP normal mode" }
+  - repo: sgl-project/sglang
+    name: SGLang
+    pr: 9598
+    status: closed
+    title: { zh: DeepSeek-R1 W4AFP8：统一 ep_moe，支持 DeepEP normal 与 low_latency, en: "DeepSeek-R1 W4AFP8: unify ep_moe and support DeepEP normal and low_latency" }
+  - repo: volcengine/verl
+    name: VeRL
+    pr: 3657
+    status: merged
+    title: { zh: AsyncRolloutRequest 增加 batch_data_id 默认值检查, en: "Add a default-value check for batch_data_id in AsyncRolloutRequest" }
+  - repo: THUDM/slime
+    name: Slime
+    pr: 1069
+    status: merged
+    title: { zh: 修复 Qwen3-30B-A3B FP8 示例脚本, en: "Fix the Qwen3-30B-A3B FP8 example script" }
+
+awards:
+  - year: 2016
+    title: { zh: 美国大学生数学建模竞赛（ICM）Meritorious Winner, en: "Interdisciplinary Contest in Modeling (ICM), Meritorious Winner" }
+    detail: { zh: E 题，队伍编号 50058, en: "Problem E, team 50058" }
+    url: https://www.contest.comap.com/undergraduate/contests/mcm/contests/2016/results/2016-ICM_Problem-E-Results.pdf
+  - year: 2015
+    title: { zh: 「高教社杯」全国大学生数学建模竞赛 本科组全国二等奖, en: "China Undergraduate Mathematical Contest in Modeling (CUMCM), National Second Prize" }
+    url: https://www.mcm.edu.cn/html_cn/node/c72bbaaf0dea48efa3f3fef82c8cad54.html
+  - year: 2014
+    title: { zh: 全国航空航天模型锦标赛（科研类）「嫦娥奔月」（S5B）一等奖, en: "National Aerospace Model Championship (research category), Chang'e Moon Landing (S5B), First Prize" }
+    cv: false
+
+education:
+  - school: { zh: 北京航空航天大学, en: Beihang University }
+    dept: { zh: 光电工程学院 · 3D 计算机视觉, en: School of Optoelectronic Engineering · 3D computer vision }
+    degree: { zh: 工学硕士（推荐免试）, en: M.Eng. }
+    start: 2017.09
+    end: 2020.06
+    bullets:
+      - zh: "**基于 3D 点云的工业零件尺寸检测**：从 CAD 模型（CREO API）提取尺寸与几何特征；4PCS 粗配准 + FGR / ICP 精配准对齐实测点云与 CAD，RANSAC / TLS 拟合几何基元后计算尺寸。成果发表于 SPIE icOPEN 2019（口头报告）。"
+        en: "**Dimension inspection of industrial parts from 3D point clouds**: extracted dimensions and geometry from CAD models (CREO API); aligned scans to CAD with 4PCS coarse and FGR/ICP fine registration, then fitted primitives with RANSAC/TLS to measure dimensions. Published at SPIE icOPEN 2019 (oral)."
+      - zh: "**点云零件识别**：PointNet / PointNet++，用 CAD 模型仿真生成训练数据并按比例混入实测点云，实测数据识别准确率由 80% 提升到 **99%**。"
+        en: "**Part recognition on point clouds**: PointNet/PointNet++ trained on point clouds simulated from CAD models, mixed with real scans in tuned proportions; accuracy on real scans rose from 80% to **99%**."
+        cv: false
+  - school: { zh: 南京理工大学, en: Nanjing University of Science and Technology }
+    dept: { zh: 钱学森学院 · 测控技术, en: Qian Xuesen College · Measurement and Control Technology }
+    degree: { zh: 工学学士, en: B.Eng. }
+    start: 2013.09
+    end: 2017.06
+
+skills:
+  - label: { zh: 后训练算法, en: Post-training }
+    items: { zh: "SFT、RLVR、Agentic RL（多轮工具调用）、可验证 Reward 设计、Curriculum Learning、难例构造", en: "SFT, RLVR, multi-turn agentic RL, verifiable reward design, curriculum learning, hard-example mining" }
+  - label: { zh: 训练与推理系统, en: Training & inference systems }
+    items: { zh: "Megatron-LM、Slime、VeRL、SGLang、TensorRT、Triton Inference Server；MoE EPLB、DeepEP；投机解码", en: "Megatron-LM, Slime, VeRL, SGLang, TensorRT, Triton; MoE EPLB, DeepEP; speculative decoding" }
+  - label: { zh: 量化与部署, en: Quantization & deployment }
+    items: { zh: "FP8、W4AFP8、W8A16、INT8；PTQ（AWQ、AdaRound）；Qualcomm NPU（QNN、AIMET）、NVIDIA Orin", en: "FP8, W4AFP8, W8A16, INT8; PTQ (AWQ, AdaRound); Qualcomm NPU (QNN, AIMET), NVIDIA Orin" }
+  - label: { zh: 语言与工具, en: Languages & tools }
+    items: { zh: "Python、C++、CUDA、PyTorch", en: "Python, C++, CUDA, PyTorch" }

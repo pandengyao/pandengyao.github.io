@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import NoteList from '../components/NoteList.astro';
+import OpenSource from '../components/OpenSource.astro';
+import PaperList from '../components/PaperList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Section from '../components/Section.astro';
+import { cv, period, projects, tx } from '../lib/data';
+import { getNotes, recentNotes } from '../lib/notes';
+import { localePath, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const notes = recentNotes(await getNotes(lang), 6);
+const now = cv.experience[0];
+const edu = cv.education[0];
+
+const intro = {
+  zh: [
+    `大模型算法工程师，在百度 AI 计算部强化学习组做 LLM 的 RL 后训练和 RL 训练系统，是开源 Agentic RL 框架 <a class="link" href="https://github.com/baidu-baige/LoongSage" target="_blank" rel="noopener">LoongSage</a> 的核心开发者。`,
+    `之前在小米做大模型端侧量化部署，在斯年智驾做自动驾驶感知、定位与车端推理部署。这里放我的论文、项目，以及读论文、读代码留下的 <a class="link" href="/notes/">AI 笔记</a>。`,
+  ],
+  en: [
+    `I'm an LLM algorithm engineer on Baidu's AI Computing reinforcement learning team, working on RL post-training of LLMs and the RL training systems behind it. I'm a core developer of <a class="link" href="https://github.com/baidu-baige/LoongSage" target="_blank" rel="noopener">LoongSage</a>, an open-source agentic RL framework.`,
+    `Before that I did on-device LLM quantization at Xiaomi, and perception, localization and on-vehicle inference for autonomous trucks at Sinian. Here you'll find my papers, projects and the <a class="link" href="/en/notes/">AI notes</a> I keep while reading papers and code.`,
+  ],
+}[lang];
+
+// "At a glance": every line is derived from cv.yaml / projects.yaml.
+const core = projects.find((p) => p.role);
+const merged = [...new Set(cv.opensource.filter((p) => p.status === 'merged').map((p) => p.name))];
+const listEn = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+const glance = [
+  { k: t.glance.now[lang], v: `${now.org[lang]} · ${now.dept[lang]}` },
+  { k: t.glance.focus[lang], v: cv.basics.focus[lang] },
+  {
+    k: t.glance.openSource[lang],
+    v: zh
+      ? `${core ? `${core.name} ${tx(core.role!, lang)}；` : ''}${merged.join('、')} 贡献者`
+      : `${core ? `${tx(core.role!, lang)} of ${core.name}; ` : ''}contributor to ${listEn(merged)}`,
+  },
+  { k: t.glance.education[lang], v: `${edu.school[lang]} · ${edu.degree[lang].replace(/（.*?）|\s*\(.*?\)/g, '')}` },
+  { k: t.glance.based[lang], v: cv.basics.location[lang] },
+];
+
+const social = [
+  { label: 'GitHub', icon: 'github', href: `https://github.com/${cv.basics.github}` },
+  { label: 'LinkedIn', icon: 'linkedin', href: `https://www.linkedin.com/in/${cv.basics.linkedin}/` },
+  { label: 'X', icon: 'x', href: `https://x.com/${cv.basics.x}` },
+  { label: 'RSS', icon: 'rss', href: localePath(lang, '/rss.xml') },
+] as const;
+---
+
+<Base lang={lang}>
+  <section class="fade-in grid gap-x-14 gap-y-12 pt-14 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_19.5rem] lg:items-end">
+    <div>
+      <p class="eyebrow">{cv.basics.title[lang]} · {now.org[lang]}</p>
+      <h1 class="mt-4 font-serif text-[2.625rem] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-[3.25rem]">{cv.basics.name}</h1>
+      <p class="mt-3 font-serif text-[1.25rem] text-muted italic">{cv.basics.tagline}</p>
+
+      <div class="mt-8 max-w-[38rem] space-y-4 text-[1.0625rem] leading-[1.85] text-fg-2">
+        {intro.map((p) => <p set:html={p} />)}
+      </div>
+
+      <div class="mt-9 flex flex-wrap items-center gap-x-3 gap-y-4">
+        <a href={localePath(lang, '/about/#cv')} class="btn btn-primary">
+          {t.viewCv[lang]}
+          <Icon name="arrow" size={15} />
+        </a>
+        <a href={`mailto:${cv.basics.email}`} class="btn btn-ghost">
+          <Icon name="mail" size={15} />
+          {t.emailMe[lang]}
+        </a>
+        <span class="mx-1.5 hidden h-5 w-px bg-rule sm:block" aria-hidden="true"></span>
+        <span class="flex items-center gap-1">
+          {
+            social.map((s) => (
+              <a
+                href={s.href}
+                class="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-bg-soft hover:text-fg"
+                aria-label={s.label}
+                title={s.label}
+                {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener me' } : {})}
+              >
+                <Icon name={s.icon} size={17} />
+              </a>
+            ))
+          }
+        </span>
+      </div>
+    </div>
+
+    <dl class="rounded-xl border border-rule bg-surface px-5 py-2 text-[0.875rem]">
+      {
+        glance.map((g) => (
+          <div class="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-3 border-b border-rule py-3 last:border-0">
+            <dt class="meta pt-px">{g.k}</dt>
+            <dd class="leading-relaxed text-fg-2">{g.v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <div class="mt-24 space-y-20 sm:mt-28 lg:space-y-24">
+    <Section title={t.experience[lang]} href={localePath(lang, '/about/')} more={t.fullCv[lang]}>
+      <ol class="border-l border-rule">
+        {
+          cv.experience.map((job, i) => (
+            <li class="relative pb-8 pl-6 last:pb-0">
+              <span
+                class:list={[
+                  'absolute top-[0.5rem] -left-[5px] size-[9px] rounded-full ring-4 ring-bg',
+                  i === 0 ? 'bg-accent' : 'bg-faint/60',
+                ]}
+                aria-hidden="true"
+              />
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 class="text-[1.0625rem] font-medium text-fg">
+                  {job.org[lang]}
+                  <span class="font-normal text-muted"> · {job.role[lang]}</span>
+                </h3>
+                <span class="meta">{period(job.start, job.end, lang)}</span>
+              </div>
+              <p class="mt-0.5 text-[0.875rem] text-muted">{job.dept[lang]}</p>
+              {job.intro && <p class="mt-2 text-[0.9375rem] leading-relaxed text-fg-2">{job.intro[lang]}</p>}
+            </li>
+          ))
+        }
+      </ol>
+    </Section>
+
+    <Section title={t.papers[lang]}>
+      <PaperList lang={lang} />
+    </Section>
+
+    <Section title={t.projects[lang]} href={localePath(lang, '/projects/')} more={t.all[lang]}>
+      <ProjectList lang={lang} featuredOnly />
+    </Section>
+
+    <Section title={t.openSource[lang]}>
+      <OpenSource lang={lang} />
+    </Section>
+
+    <Section title={t.recentNotes[lang]} href={localePath(lang, '/notes/')} more={t.all[lang]}>
+      <NoteList lang={lang} notes={notes} dateField="added" showTopic />
+    </Section>
+  </div>
+</Base>

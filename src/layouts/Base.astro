@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Search from '../components/Search.astro';
+import { basePath, localePath, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** URL of this page in the other language; `null` when there is none. */
+  alt?: string | null;
+  /** Path of the social card image, e.g. `/og/notes/inference/flash-decoding.zh.png`. */
+  og?: string;
+  type?: 'website' | 'article';
+  /** Column width: running text, a wider page, or a note with a side table of contents. */
+  width?: 'text' | 'wide' | 'note';
+}
+
+const { lang, title, description, og = `/og/home.${lang}.png`, type = 'website', width = 'text' } = Astro.props;
+const other: Lang = lang === 'zh' ? 'en' : 'zh';
+const alt = Astro.props.alt === undefined ? localePath(other, basePath(Astro.url.pathname)) : Astro.props.alt;
+const site = t.siteName[lang];
+const fullTitle = title ? `${title} · ${site}` : site;
+const desc =
+  description ??
+  (lang === 'zh'
+    ? 'Pandeng Yao 的个人主页：大模型 RL 后训练与训练系统，AI 笔记，项目与论文。'
+    : 'Pandeng Yao: LLM post-training and RL systems, AI notes, projects and papers.');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const zhUrl = new URL(lang === 'zh' ? Astro.url.pathname : (alt ?? '/'), Astro.site);
+const enUrl = new URL(lang === 'en' ? Astro.url.pathname : (alt ?? '/en/'), Astro.site);
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <meta name="author" content="Pandeng Yao" />
+    <link rel="canonical" href={canonical} />
+    {
+      alt !== null && (
+        <>
+          <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+          <link rel="alternate" hreflang="en" href={enUrl} />
+          <link rel="alternate" hreflang="x-default" href={zhUrl} />
+        </>
+      )
+    }
+    <link rel="alternate" type="application/rss+xml" title={`${site} RSS`} href={localePath(lang, '/rss.xml')} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121313" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site} />
+    <meta property="og:title" content={title ?? site} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@MrFrankYao" />
+
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <Header lang={lang} alt={alt} />
+    <main
+      class:list={[
+        'mx-auto w-full flex-1 px-5 sm:px-6',
+        { text: 'max-w-page', wide: 'max-w-page', note: 'max-w-[44rem] xl:max-w-[80rem]' }[width],
+      ]}
+    >
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <Search lang={lang} />
+  </body>
+</html>
