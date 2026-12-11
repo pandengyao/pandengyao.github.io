@@ -66,15 +66,18 @@ export const t = {
   downloadCv: { zh: '下载简历 PDF', en: 'Download CV (PDF)' },
 } as const;
 
-/** URL of `path` (written without a language prefix, e.g. `/notes/`) in `lang`. */
+/**
+ * URL of `path` (written without a language prefix, e.g. `/notes/`) in `lang`.
+ * English is the main site at the root; Chinese lives under `/zh/`.
+ */
 export function localePath(lang: Lang, path = '/'): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
-  return lang === 'zh' ? clean : `/en${clean === '/' ? '/' : clean}`;
+  return lang === 'en' ? clean : `/zh${clean}`;
 }
 
-/** Strips the `/en` prefix. */
+/** Strips the `/zh` prefix. */
 export function basePath(pathname: string): string {
-  return pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+  return pathname.replace(/^\/zh(?=\/|$)/, '') || '/';
 }
 
 export function formatDate(date: string | undefined, lang: Lang, style: 'full' | 'short' = 'full'): string {

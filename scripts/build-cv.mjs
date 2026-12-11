@@ -39,7 +39,14 @@ function tex(value, lang) {
 }
 
 const SEP = '\\enspace{\\color{rulec}·}\\enspace ';
-const period = (start, end, lang) => `${start} -- ${end ?? (lang === 'zh' ? '至今' : 'Present')}`;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** `2025.03` stays as is in Chinese and becomes `Mar 2025` in English (same as src/lib/data.ts). */
+const month = (value, lang) => {
+  const m = /^(\d{4})\.(\d{2})$/.exec(String(value));
+  return m && lang === 'en' ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : String(value);
+};
+const period = (start, end, lang) =>
+  `${month(start, lang)} -- ${end ? month(end, lang) : lang === 'zh' ? '至今' : 'Present'}`;
 
 // ---------------------------------------------------------------- template
 
@@ -102,13 +109,14 @@ function header(lang) {
     `\\href{${b.website}}{${escape(site)}}`,
     `\\href{https://github.com/${b.github}}{github.com/${b.github}}`,
     `\\href{https://www.linkedin.com/in/${b.linkedin}/}{LinkedIn}`,
-    escape(pick(b.location, lang)),
   ].join('\\quad{\\color{rulec}|}\\quad ');
   return String.raw`
-{\fontsize{23}{28}\selectfont\bfseries ${escape(b.name)}}%
+{\fontsize{23}{28}\selectfont\bfseries ${escape(b.name)}}\hfill
+% Location and availability sit in the empty space right of the name.
+{\sffamily\small\color{muted}\begin{tabular}[b]{@{}r@{}}${escape(pick(b.location, lang))}\\ {\color{ink}${escape(pick(b.availability, lang))}}\end{tabular}}%
 \par
 \vspace{3pt}
-{\color{ink}${escape(pick(b.title, lang))}}\enspace{\color{muted}\itshape ${escape(b.tagline)}}\par
+{\color{ink}${escape(pick(b.title, lang))}\enspace{\color{rulec}·}\enspace ${escape(pick(b.specialty, lang))}}\enspace{\color{muted}\itshape ${escape(b.tagline)}}\par
 \vspace{4pt}
 {\sffamily\small\color{muted}${contact}}\par
 `;

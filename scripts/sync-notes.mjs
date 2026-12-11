@@ -130,14 +130,15 @@ function rewriteTarget(target, fromDir) {
   const resolved = path.posix.normalize(path.posix.join(fromDir, decodeURI(rawPath)));
   const hash = anchor ? `#${anchor}` : '';
   let m;
-  if (resolved === 'README.md') return `/en/notes/${hash}`;
-  if (resolved === 'README_zh.md') return `/notes/${hash}`;
+  // English is served at the root, Chinese under /zh/ (see localePath in src/i18n.ts).
+  if (resolved === 'README.md') return `/notes/${hash}`;
+  if (resolved === 'README_zh.md') return `/zh/notes/${hash}`;
   if ((m = resolved.match(/^notes\/([a-z_]+)\/README(_zh)?\.md$/))) {
-    return `${m[2] ? '' : '/en'}/notes/${m[1]}/${hash}`;
+    return `${m[2] ? '/zh' : ''}/notes/${m[1]}/${hash}`;
   }
   if ((m = resolved.match(/^notes\/([a-z_]+)\/([^/]+)\.md$/))) {
     const en = m[2].endsWith('_en');
-    return `${en ? '/en' : ''}/notes/${m[1]}/${slugOf(m[2])}/${hash}`;
+    return `${en ? '' : '/zh'}/notes/${m[1]}/${slugOf(m[2])}/${hash}`;
   }
   if (resolved.startsWith('notes/') && resolved.includes('/img/')) return target;
   return `${REPO_URL}/blob/main/${resolved}${hash}`;

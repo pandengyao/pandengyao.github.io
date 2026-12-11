@@ -50,9 +50,11 @@ export interface CV {
   basics: {
     name: string;
     title: L10n;
+    specialty: L10n;
     tagline: string;
     focus: L10n;
     location: L10n;
+    availability: L10n;
     email: string;
     website: string;
     github: string;
@@ -109,8 +111,16 @@ export function inline(value: Text | undefined, lang: Lang): string {
     });
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** `2025.03` stays as is in Chinese and becomes `Mar 2025` in English. */
+export function month(value: string, lang: Lang): string {
+  const m = /^(\d{4})\.(\d{2})$/.exec(String(value));
+  return m && lang === 'en' ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : String(value);
+}
+
 export function period(start: string, end: string | null, lang: Lang): string {
-  return `${start} – ${end ?? (lang === 'zh' ? '至今' : 'Present')}`;
+  return `${month(start, lang)} – ${end ? month(end, lang) : lang === 'zh' ? '至今' : 'Present'}`;
 }
 
 const starCache = new Map<string, number | null>();

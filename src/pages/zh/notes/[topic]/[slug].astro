@@ -3,7 +3,7 @@ import Note from '../../../../views/Note.astro';
 import { getNotes } from '../../../../lib/notes';
 
 export async function getStaticPaths() {
-  const notes = await getNotes('en');
+  const notes = await getNotes('zh');
   return notes.map((note) => ({ params: { topic: note.data.topic, slug: note.data.slug }, props: { note } }));
 }
 

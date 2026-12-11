@@ -2,7 +2,7 @@
 
 Personal website of Pandeng Yao: <https://pandengyao.github.io>
 
-Chinese at `/`, English at `/en/`. Built with [Astro](https://astro.build), deployed to GitHub Pages by GitHub Actions.
+English at `/`, Chinese at `/zh/` (old `/en/…` links redirect from the 404 page). Built with [Astro](https://astro.build), deployed to GitHub Pages by GitHub Actions.
 
 ## Where things live
 

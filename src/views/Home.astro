@@ -23,11 +23,11 @@ const edu = cv.education[0];
 const intro = {
   zh: [
     `大模型算法工程师，在百度 AI 计算部强化学习组做 LLM 的 RL 后训练和 RL 训练系统，是开源 Agentic RL 框架 <a class="link" href="https://github.com/baidu-baige/LoongSage" target="_blank" rel="noopener">LoongSage</a> 的核心开发者。`,
-    `之前在小米做大模型端侧量化部署，在斯年智驾做自动驾驶感知、定位与车端推理部署。这里放我的论文、项目，以及读论文、读代码留下的 <a class="link" href="/notes/">AI 笔记</a>。`,
+    `之前在小米做大模型端侧量化部署，在斯年智驾做自动驾驶感知、定位与车端推理部署。这里放我的论文、项目，以及读论文、读代码留下的 <a class="link" href="${localePath('zh', '/notes/')}">AI 笔记</a>。`,
   ],
   en: [
-    `I'm an LLM algorithm engineer on Baidu's AI Computing reinforcement learning team, working on RL post-training of LLMs and the RL training systems behind it. I'm a core developer of <a class="link" href="https://github.com/baidu-baige/LoongSage" target="_blank" rel="noopener">LoongSage</a>, an open-source agentic RL framework.`,
-    `Before that I did on-device LLM quantization at Xiaomi, and perception, localization and on-vehicle inference for autonomous trucks at Sinian. Here you'll find my papers, projects and the <a class="link" href="/en/notes/">AI notes</a> I keep while reading papers and code.`,
+    `I'm a machine learning engineer on Baidu's AI Computing reinforcement learning team, working on RL post-training of LLMs and the RL training systems behind it. I'm a core developer of <a class="link" href="https://github.com/baidu-baige/LoongSage" target="_blank" rel="noopener">LoongSage</a>, an open-source agentic RL framework.`,
+    `Before that I did on-device LLM quantization at Xiaomi, and perception, localization and on-vehicle inference for autonomous trucks at Sinian. Here you'll find my papers, projects and the <a class="link" href="${localePath('en', '/notes/')}">AI notes</a> I keep while reading papers and code.`,
   ],
 }[lang];
 
@@ -45,7 +45,7 @@ const glance = [
       : `${core ? `${tx(core.role!, lang)} of ${core.name}; ` : ''}contributor to ${listEn(merged)}`,
   },
   { k: t.glance.education[lang], v: `${edu.school[lang]} · ${edu.degree[lang].replace(/（.*?）|\s*\(.*?\)/g, '')}` },
-  { k: t.glance.based[lang], v: cv.basics.location[lang] },
+  { k: t.glance.based[lang], v: cv.basics.location[lang], note: cv.basics.availability[lang] },
 ];
 
 const social = [
@@ -100,7 +100,10 @@ const social = [
         glance.map((g) => (
           <div class="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-3 border-b border-rule py-3 last:border-0">
             <dt class="meta pt-px">{g.k}</dt>
-            <dd class="leading-relaxed text-fg-2">{g.v}</dd>
+            <dd class="leading-relaxed text-fg-2">
+              {g.v}
+              {g.note && <span class="mt-0.5 block text-[0.875rem] text-accent">{g.note}</span>}
+            </dd>
           </div>
         ))
       }

@@ -7,11 +7,17 @@
 basics:
   # English name only, in both languages: the Chinese name is never shown publicly.
   name: Pandeng Yao
-  title: { zh: 大模型算法工程师, en: LLM Algorithm Engineer }
+  # Headline title. The English one is the usual global name for this role; job titles under
+  # `experience` keep their literal translation.
+  title: { zh: 大模型算法工程师, en: Machine Learning Engineer }
+  # What the title is about, shown after it on the About page and the PDF header.
+  specialty: { zh: LLM 后训练与 RL 训练系统, en: LLM post-training & RL systems }
   tagline: Co-evolving with Algorithms.
   # One-line research focus for the home page, taken from the summary below.
   focus: { zh: LLM 后训练 · Agentic RL · RL 训练系统, en: LLM post-training · Agentic RL · RL training systems }
-  location: { zh: 北京, en: Beijing }
+  location: { zh: 北京, en: 'Beijing, China' }
+  # Where the owner can work (confirmed by the owner 2026-12-11).
+  availability: { zh: 可接受异地及远程工作, en: Open to relocation and remote roles }
   email: pandeng.yao@outlook.com
   website: https://pandengyao.github.io
   github: pandengyao
@@ -22,7 +28,7 @@ summary:
   zh: >-
     大模型算法工程师，在百度 AI 计算部强化学习组做 LLM 后训练（RLVR、Agentic RL）和 RL 训练系统，是开源 Agentic RL 框架 [LoongSage](https://github.com/baidu-baige/LoongSage) 的核心开发者。此前在小米做大模型的端侧量化与部署，在斯年智驾做自动驾驶的感知、定位与车端推理部署。算法和系统两头都做过：从数据、Reward 到训练框架，从量化、推理优化到上线部署。
   en: >-
-    LLM algorithm engineer on Baidu's AI Computing reinforcement learning team, working on LLM post-training (RLVR, agentic RL) and RL training systems. Core developer of [LoongSage](https://github.com/baidu-baige/LoongSage), an open-source agentic RL framework. Previously did on-device LLM quantization at Xiaomi and perception, localization and on-vehicle inference for autonomous port trucks at Sinian, so I work on both algorithms (data, rewards, training) and systems (training frameworks, quantization, inference).
+    Machine learning engineer on Baidu's AI Computing reinforcement learning team, working on LLM post-training (RLVR, agentic RL) and RL training systems. Core developer of [LoongSage](https://github.com/baidu-baige/LoongSage), an open-source agentic RL framework. Previously did on-device LLM quantization at Xiaomi and perception, localization and on-vehicle inference for autonomous port trucks at Sinian, so I work on both algorithms (data, rewards, training) and systems (training frameworks, quantization, inference).
 
 experience:
   - org: { zh: 百度, en: Baidu }
