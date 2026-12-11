@@ -23,6 +23,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A normal build takes about 4 minutes; fail fast instead of hanging for the 6-hour default.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
@@ -41,6 +43,8 @@ jobs:
       - run: npm ci
 
       - name: Install CJK fonts (CV and social cards)
+        # Usually ~15 s; apt mirrors occasionally hang, so give up early and re-run.
+        timeout-minutes: 5
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
@@ -73,6 +77,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
