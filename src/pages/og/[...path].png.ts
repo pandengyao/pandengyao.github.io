@@ -38,7 +38,7 @@ export const getStaticPaths = (async () => {
       props: {
         lang,
         kicker: cv.basics.tagline,
-        title: lang === 'zh' ? '大模型 RL 后训练与训练系统 · AI 笔记 · 项目与论文' : 'LLM post-training and RL systems · AI notes · projects and papers',
+        title: lang === 'zh' ? '大模型 RL 后训练与训练系统 · AI 笔记 · 项目与论文' : 'LLM post-training & RL systems · papers, projects and AI notes',
       },
     });
     for (const note of await getNotes(lang)) {

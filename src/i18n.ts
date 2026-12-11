@@ -29,7 +29,7 @@ export const t = {
     focus: { zh: '方向', en: 'Focus' },
     openSource: { zh: '开源', en: 'Open source' },
     education: { zh: '教育', en: 'Education' },
-    based: { zh: '城市', en: 'Based in' },
+    based: { zh: '所在地', en: 'Based in' },
   },
   projects: { zh: '项目', en: 'Projects' },
   recentNotes: { zh: '最近笔记', en: 'Recent notes' },

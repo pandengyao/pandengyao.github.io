@@ -27,7 +27,7 @@ const desc =
   description ??
   (lang === 'zh'
     ? 'Pandeng Yao 的个人主页：大模型 RL 后训练与训练系统，AI 笔记，项目与论文。'
-    : 'Pandeng Yao: LLM post-training and RL systems, AI notes, projects and papers.');
+    : 'Pandeng Yao, machine learning engineer working on LLM post-training and RL training systems. Papers, projects and AI notes.');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const zhUrl = new URL(lang === 'zh' ? Astro.url.pathname : (alt ?? localePath('zh')), Astro.site);
 const enUrl = new URL(lang === 'en' ? Astro.url.pathname : (alt ?? localePath('en')), Astro.site);
