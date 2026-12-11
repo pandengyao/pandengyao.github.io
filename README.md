@@ -75,4 +75,4 @@ jobs:
             -d '{"event_type":"ai-garden-updated"}'
 ```
 
-`/llm-unpacked/` is a separate project site; this repo must never create a path with that name.
+`/open-llm-notes/` is a separate project site ([open-llm-notes](https://github.com/pandengyao/open-llm-notes)); this repo must never create a path with that name.

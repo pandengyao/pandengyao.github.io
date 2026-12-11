@@ -13,7 +13,7 @@ Rules for AI coding agents working in this repo. For humans, see [README.md](./R
 - Add a certificate scan or photo. An award gets a link only when the organizer published an official record.
 - Use a third-party image or GIF without a licence that allows reuse (MIT, CC BY, …). Credit it in the caption and keep the licence file next to it in `public/papers/`.
 - Invent facts for the CV or the About page: numbers, dates, titles, PR status. Check PRs and papers against GitHub, arXiv or Crossref.
-- Create anything under `/llm-unpacked/`: that path belongs to a separate project site.
+- Create anything under `/open-llm-notes/`: that path belongs to the separate Open LLM Notes site.
 - Push, change GitHub Pages settings, or touch ai-garden without the owner's OK.
 
 ## Conventions

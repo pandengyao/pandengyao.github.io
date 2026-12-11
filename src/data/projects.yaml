@@ -15,17 +15,17 @@
     - { label: { zh: 论文, en: Paper }, url: "https://arxiv.org/abs/2610.16352" }
     - { label: { zh: 文档, en: Docs }, url: "http://docs.loongsage.org/" }
 
-- name: LLM Unpacked
-  repo: pandengyao/llm-unpacked
+- name: Open LLM Notes
+  repo: pandengyao/open-llm-notes
   year: 2026
   featured: true
   desc:
-    zh: 用交互动画把大语言模型的原理拆开讲清楚的图解手册（中文）。
-    en: An interactive, illustrated guide to how large language models work (in Chinese).
-  tags: [Svelte, Astro]
+    zh: 开源大模型技术笔记：从模型结构、推理系统讲到后训练，一页讲透一个知识点，热门模型可逐层并排比较。
+    en: Open-source notes on LLMs, from architecture and inference systems to post-training, one idea per page, with layer-by-layer comparison of popular models.
+  tags: [Astro, Svelte, MDX]
   links:
-    - { label: { zh: 在线阅读, en: Read online }, url: "/llm-unpacked/" }
-    - { label: GitHub, url: "https://github.com/pandengyao/llm-unpacked" }
+    - { label: { zh: 在线阅读, en: Read online }, url: "https://pandengyao.github.io/open-llm-notes/" }
+    - { label: GitHub, url: "https://github.com/pandengyao/open-llm-notes" }
 
 - name: ai-garden
   repo: pandengyao/ai-garden
