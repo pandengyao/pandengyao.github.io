@@ -49,9 +49,9 @@ const href = (url: string) => (url.startsWith('/') ? localePath(lang, url) : url
   ) : (
     <ul class="grid gap-5 md:grid-cols-2">
       {withStars.map((p) => (
-        <li class="group relative flex flex-col rounded-xl border border-rule bg-surface p-6 transition-colors hover:border-faint">
+        <li class="group relative flex flex-col rounded-xl border border-rule bg-surface p-6 transition-colors hover:border-subtle">
           <div class="flex items-baseline justify-between gap-4">
-            <h2 class="font-serif text-[1.375rem] leading-tight font-semibold tracking-tight">
+            <h2 class="font-serif text-[1.25rem] leading-tight font-semibold tracking-tight">
               <a href={href(p.links[0].url)} {...ext(p.links[0].url)} class="transition-colors group-hover:text-accent after:absolute after:inset-0 after:rounded-xl">
                 {p.name}
               </a>
@@ -80,7 +80,7 @@ const href = (url: string) => (url.startsWith('/') ? localePath(lang, url) : url
           </div>
           <div class="mt-4 flex flex-wrap gap-1.5 border-t border-rule pt-4">
             {p.tags.map((tag) => (
-              <span class="rounded bg-bg-soft px-1.5 py-0.5 font-mono text-[0.6875rem] text-muted">{tag}</span>
+              <span class="rounded bg-bg-soft px-1.5 py-0.5 font-mono text-[0.75rem] text-muted">{tag}</span>
             ))}
           </div>
         </li>

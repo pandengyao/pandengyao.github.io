@@ -25,7 +25,7 @@ const { lang, notes, dateField = 'date', showTopic = false, showSummary = false 
             class:list={[
               'group grid gap-x-5',
               showSummary ? 'py-5' : 'py-3.5',
-              showTopic ? 'grid-cols-[3rem_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto]',
+              showTopic ? 'grid-cols-[3rem_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto] max-sm:grid-cols-1',
             ]}
           >
             {showTopic && <span class="meta pt-[0.2rem]">{formatDate(d, lang, 'short')}</span>}
@@ -40,7 +40,7 @@ const { lang, notes, dateField = 'date', showTopic = false, showSummary = false 
             {showTopic ? (
               <span class="pt-[0.2rem] text-[0.8125rem] whitespace-nowrap text-faint max-sm:hidden">{topicOf(n.data.topic)?.name[lang]}</span>
             ) : (
-              <span class="meta pt-[0.2rem] whitespace-nowrap">{formatDate(d, lang)}</span>
+              <span class="meta pt-[0.2rem] whitespace-nowrap max-sm:order-first max-sm:mb-1 max-sm:pt-0">{formatDate(d, lang)}</span>
             )}
           </a>
         </li>

@@ -18,7 +18,7 @@ const { title, href, more, id, class: className } = Astro.props;
 
 <section id={id} class:list={['grid scroll-mt-24 gap-y-6 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-x-12', className]}>
   <div class="flex items-baseline justify-between gap-4 border-b border-rule pb-3 lg:sticky lg:top-24 lg:block lg:self-start lg:border-0 lg:pb-0">
-    <h2 class="font-serif text-[1.1875rem] leading-snug font-semibold tracking-tight text-fg">{title}</h2>
+    <h2 class="font-serif text-[1.375rem] leading-snug font-semibold tracking-tight text-fg">{title}</h2>
     {
       href && more && (
         <a href={href} class="quiet text-[0.8125rem] whitespace-nowrap text-muted lg:mt-1.5 lg:inline-block">

@@ -57,10 +57,10 @@ const social = [
 ---
 
 <Base lang={lang}>
-  <section class="fade-in grid gap-x-14 gap-y-12 pt-14 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_19.5rem] lg:items-end">
+  <section class="fade-in grid gap-x-14 gap-y-10 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_21.5rem] lg:items-end">
     <div>
       <p class="eyebrow">{cv.basics.title[lang]} · {now.org[lang]}</p>
-      <h1 class="mt-4 font-serif text-[2.625rem] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-[3.25rem]">{cv.basics.name}</h1>
+      <h1 lang="en" class="mt-4 font-serif text-[2.625rem] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-[3.25rem]">{cv.basics.name}</h1>
       <p class="mt-3 font-serif text-[1.25rem] text-muted italic">{cv.basics.tagline}</p>
 
       <div class="mt-8 max-w-[38rem] space-y-4 text-[1.0625rem] leading-[1.85] text-fg-2">
@@ -95,14 +95,20 @@ const social = [
       </div>
     </div>
 
-    <dl class="rounded-xl border border-rule bg-surface px-5 py-2 text-[0.875rem]">
+    <!-- A quiet panel rather than a bordered table; two columns on tablets, one beside the intro on desktop. -->
+    <dl class="rounded-xl bg-bg-soft px-5 py-3 text-[0.875rem] sm:grid sm:grid-cols-2 sm:gap-x-10 lg:block">
       {
         glance.map((g) => (
-          <div class="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-3 border-b border-rule py-3 last:border-0">
-            <dt class="meta pt-px">{g.k}</dt>
+          <div class="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-3 py-2.5">
+            <dt class="pt-px text-[0.8125rem] font-medium text-muted">{g.k}</dt>
             <dd class="leading-relaxed text-fg-2">
-              {g.v}
-              {g.note && <span class="mt-0.5 block text-[0.875rem] text-accent">{g.note}</span>}
+              {g.v.split(' · ').map((part, i) => (
+                <>
+                  {i > 0 && ' · '}
+                  <span class:list={[part.length <= 24 && 'whitespace-nowrap']}>{part}</span>
+                </>
+              ))}
+              {g.note && <span class="mt-0.5 block text-accent">{g.note}</span>}
             </dd>
           </div>
         ))
@@ -110,7 +116,7 @@ const social = [
     </dl>
   </section>
 
-  <div class="mt-24 space-y-20 sm:mt-28 lg:space-y-24">
+  <div class="mt-16 space-y-16 sm:mt-20 lg:space-y-[4.5rem]">
     <Section title={t.experience[lang]} href={localePath(lang, '/about/')} more={t.fullCv[lang]}>
       <ol class="border-l border-rule">
         {
@@ -119,7 +125,7 @@ const social = [
               <span
                 class:list={[
                   'absolute top-[0.5rem] -left-[5px] size-[9px] rounded-full ring-4 ring-bg',
-                  i === 0 ? 'bg-accent' : 'bg-faint/60',
+                  i === 0 ? 'bg-accent' : 'bg-subtle',
                 ]}
                 aria-hidden="true"
               />

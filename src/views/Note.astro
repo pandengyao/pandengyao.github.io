@@ -44,7 +44,7 @@ const description = note.data.summary ?? `${topic.name[lang]} · ${note.data.tit
       <header class="pt-12 pb-8 sm:pt-16">
         <nav class="flex items-center gap-2 text-[0.875rem] text-muted" aria-label="Breadcrumb" data-pagefind-ignore>
           <a href={localePath(lang, '/notes/')} class="quiet">{t.nav.notes[lang]}</a>
-          <span class="text-faint">/</span>
+          <span class="text-subtle" aria-hidden="true">/</span>
           <a href={topicUrl(note.data.topic, lang)} class="quiet">{topic.name[lang]}</a>
         </nav>
         <h1 class="mt-5 font-serif text-[1.875rem] leading-[1.3] font-semibold tracking-tight text-balance sm:text-[2.125rem]">
@@ -52,12 +52,12 @@ const description = note.data.summary ?? `${topic.name[lang]} · ${note.data.tit
         </h1>
         <p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.875rem] text-muted" data-pagefind-ignore>
           {note.data.date && <time datetime={note.data.date}>{formatDate(note.data.date, lang)}</time>}
-          <span class="text-faint">·</span>
+          <span class="text-subtle" aria-hidden="true">·</span>
           <span>{t.minutes[lang](note.data.readingMinutes)}</span>
           {
             note.data.source && (
               <>
-                <span class="text-faint">·</span>
+                <span class="text-subtle" aria-hidden="true">·</span>
                 <a href={note.data.source} class="quiet" target="_blank" rel="noopener">
                   {t.source[lang]} ↗
                 </a>

@@ -1,5 +1,5 @@
 ---
-/** Title block of an index page, aligned with the content column of <Section>. */
+/** Title block of an index page. It starts at the page edge, in line with the rail titles of <Section>. */
 interface Props {
   title: string;
   eyebrow?: string;
@@ -11,8 +11,8 @@ interface Props {
 const { title, eyebrow, intro, meta, back } = Astro.props;
 ---
 
-<header class="fade-in grid gap-x-12 pt-14 sm:pt-20 lg:grid-cols-[10rem_minmax(0,1fr)]">
-  <div class="lg:col-start-2">
+<header class="fade-in pt-10 sm:pt-16">
+  <div>
     {
       back && (
         <a href={back.href} class="quiet mb-5 inline-flex items-center gap-1.5 text-[0.875rem] text-muted">
@@ -21,7 +21,7 @@ const { title, eyebrow, intro, meta, back } = Astro.props;
       )
     }
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <h1 class:list={['font-serif text-[2.5rem] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[2.75rem]', eyebrow && 'mt-3']}>{title}</h1>
+    <h1 class:list={['font-serif text-[2.25rem] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[2.75rem]', eyebrow && 'mt-3']}>{title}</h1>
     {intro && <p class="mt-5 max-w-[40rem] text-[1.0625rem] leading-relaxed text-fg-2">{intro}</p>}
     {meta && <p class="meta mt-3">{meta}</p>}
     <slot />

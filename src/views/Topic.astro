@@ -27,7 +27,7 @@ const sections = topic.sections.map((s, i) => ({
     meta={t.notesCount[lang](notes.length)}
   />
 
-  <div class="mt-20 space-y-16 lg:space-y-20">
+  <div class="mt-12 space-y-14 sm:mt-16 lg:space-y-16">
     {
       sections.map((s) => (
         <Section title={s.name || t.allNotes[lang]}>

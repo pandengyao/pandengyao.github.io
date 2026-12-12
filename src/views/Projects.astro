@@ -20,13 +20,12 @@ const intro = {
 <Base lang={lang} title={t.nav.projects[lang]} description={intro}>
   <PageHeader title={t.nav.projects[lang]} intro={intro} />
 
-  <div class="mt-16 grid gap-x-12 lg:grid-cols-[10rem_minmax(0,1fr)]" data-pagefind-body>
-    <div class="lg:col-start-2">
-      <ProjectList lang={lang} variant="full" />
-    </div>
+  <!-- The cards have no rail title, so they take the full page width. -->
+  <div class="mt-10 sm:mt-12" data-pagefind-body>
+    <ProjectList lang={lang} variant="full" />
   </div>
 
-  <div class="mt-20 lg:mt-24">
+  <div class="mt-16 lg:mt-[4.5rem]">
     <Section title={t.openSource[lang]}>
       <OpenSource lang={lang} />
     </Section>
