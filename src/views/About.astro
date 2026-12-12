@@ -25,7 +25,6 @@ const L = {
   oss: zh ? '开源贡献' : 'Open source',
   awards: zh ? '竞赛获奖' : 'Awards',
   education: zh ? '教育经历' : 'Education',
-  skills: zh ? '技能' : 'Skills',
   contact: zh ? '联系方式' : 'Contact',
 };
 const pdfs = [
@@ -150,9 +149,6 @@ if (!zh) pdfs.reverse();
             ))
           }
         </ul>
-        <p class="mt-5 text-[0.8125rem] text-faint">
-          {zh ? '带链接的奖项链接到主办方公布的获奖名单。' : 'Linked awards point to the organizer’s published results.'}
-        </p>
       </Section>
 
       <Section title={L.education}>
@@ -182,19 +178,6 @@ if (!zh) pdfs.reverse();
             ))
           }
         </ol>
-      </Section>
-
-      <Section title={L.skills}>
-        <dl class="divide-y divide-rule">
-          {
-            cv.skills.map((s) => (
-              <div class="grid gap-x-6 gap-y-1 py-3.5 first:pt-0 sm:grid-cols-[9rem_minmax(0,1fr)]">
-                <dt class="text-[0.9375rem] font-medium text-fg">{s.label[lang]}</dt>
-                <dd class="leading-relaxed text-fg-2">{s.items[lang]}</dd>
-              </div>
-            ))
-          }
-        </dl>
       </Section>
 
       <Section title={L.contact}>

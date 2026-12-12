@@ -52,8 +52,7 @@ const period = (start, end, lang) =>
 
 function preamble(lang) {
   const zh = lang === 'zh';
-  return String.raw`\documentclass[10pt]{${zh ? 'ctexart' : 'article'}}
-${zh ? '\\ctexset{fontset=none}' : ''}
+  return String.raw`\documentclass[10pt${zh ? ',fontset=none' : ''}]{${zh ? 'ctexart' : 'article'}}
 \usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.2cm,bottom=1.3cm,footskip=0.65cm]{geometry}
 \usepackage{fontspec}
 \usepackage{xcolor}
@@ -69,8 +68,8 @@ ${
   zh
     ? String.raw`\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
 \setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
-\linespread{1.18}`
-    : String.raw`\linespread{1.04}`
+\linespread{1.23}`
+    : String.raw`\linespread{1.11}`
 }
 
 \definecolor{ink}{HTML}{1F3A5F}
@@ -137,6 +136,7 @@ function body(lang) {
 
   out += `\\cvsection{${L('工作经历', 'Experience')}}\n`;
   for (const job of cv.experience) {
+    if (job.earlier) out += `\\newpage\n\\cvsection{${L('早期经历', 'Earlier experience')}}\n`;
     out += `\\cvorg{${tex(job.org, lang)}}{${tex(job.role, lang)}${SEP}${tex(job.dept, lang)}}{${period(job.start, job.end, lang)}}\n`;
     if (job.intro) out += `\\cvintro{${tex(job.intro, lang)}}\n`;
     out += bullets(job.bullets, lang);
@@ -166,9 +166,10 @@ function body(lang) {
       .join(SEP);
     out += `\\vspace{4pt}{\\raggedright\\bfseries ${escape(p.title)}\\par}\n`;
     out += `{\\small ${authors}. \\textit{${escape(p.venue)}}, ${p.year}${p.note ? `. ${tex(p.note, lang)}` : ''}.\\enspace{\\sffamily\\color{ink}${links}}}\\par\n`;
+    out += `\\textbf{${L('核心思路', 'Key idea')}}\\enspace ${tex(p.idea, lang)}\\par\n\\textbf{${L('我的贡献', 'My contribution')}}\\enspace ${tex(p.contribution, lang)}\\par\n`;
   }
 
-  // Upstream PRs in one line, kept low-key on purpose (same sentence as the website); closed ones are left out.
+  // Distinguish direct merges from changes that other authors incorporated.
   const prLinks = (status) =>
     cv.opensource
       .filter((pr) => pr.status === status)
@@ -179,6 +180,12 @@ function body(lang) {
   out += zh
     ? `向上游提交过修复：${merged.join('、')}（已合并）${open.length ? `，${open.join('、')}（审阅中）` : ''}。\\par\n`
     : `Upstream fixes to ${listEn(merged)} (merged)${open.length ? ` and ${listEn(open)} (in review)` : ''}.\\par\n`;
+  for (const pr of cv.opensource.filter((p) => p.adoptedBy?.length)) {
+    const base = `https://github.com/${pr.repo}/pull/`;
+    const source = `\\href{${base}${pr.pr}}{${escape(pr.name)} \\#${pr.pr}}`;
+    const refs = pr.adoptedBy.map((r) => `\\href{${base}${r.pr}\\#issuecomment-${r.comment}}{\\#${r.pr}}`).join(L('、', ' and '));
+    out += L(`${source} 的部分改动被已合并的 ${refs} 采用。`, `Merged PRs ${refs} incorporated changes from my ${source}.`) + '\\par\n';
+  }
 
   out += `\\cvsection{${L('教育经历', 'Education')}}\n`;
   for (const e of cv.education) {

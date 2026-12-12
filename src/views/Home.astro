@@ -8,7 +8,7 @@ import NoteList from '../components/NoteList.astro';
 import PaperList from '../components/PaperList.astro';
 import Section from '../components/Section.astro';
 import { cv, period } from '../lib/data';
-import { getNotes, recentNotes } from '../lib/notes';
+import { getNotes } from '../lib/notes';
 import { localePath, t, type Lang } from '../i18n';
 
 interface Props {
@@ -16,32 +16,34 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const notes = recentNotes(await getNotes(lang), 6);
+const notes = await getNotes(lang);
+const selectedWriting = [
+  'self_improvement/rsi-literature-review',
+  'agent/agent-harness-survey',
+  'inference/sglang-pd-disaggregation-mooncake-notes',
+].flatMap((path) => notes.filter(({ data }) => data.listed && `${data.topic}/${data.slug}` === path));
 const now = cv.experience[0];
 const edu = cv.education[0];
 
 // Chinese may break between any two characters: keep names and terms whole so a line never
 // splits a word such as 核心开发者. `text-pretty` on the paragraphs avoids a stub last line.
 const nw = (s: string) => `<span class="whitespace-nowrap">${s}</span>`;
-// Agent harnesses and RSI are interests the owner asked to show (2026-12-12), not CV claims.
-const b = (s: string) => `<strong class="font-medium whitespace-nowrap text-fg">${s}</strong>`;
 // Every project with a PR, merged ones first ("contributor" for all of them: owner's wording, 2026-12-12).
 const prProjects = [
   ...new Set([...cv.opensource].sort((x, y) => Number(y.status === 'merged') - Number(x.status === 'merged')).map((p) => p.name)),
 ];
 const listEn = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 const loongsage = '<a class="link" href="https://github.com/baidu-baige/LoongSage" target="_blank" rel="noopener">LoongSage</a>';
-const notesLink = (label: string) => `<a class="link whitespace-nowrap" href="${localePath(lang, '/notes/')}">${label}</a>`;
 const intro = {
   zh: [
-    `大模型算法工程师，在百度 ${nw('AI 计算部')}${nw('强化学习组')}做 LLM 的 ${nw('RL 后训练')}和 ${nw('RL 训练系统')}，是开源 Agentic RL 框架 ${loongsage} 的${nw('核心开发者')}，也是 ${prProjects.map(nw).join('、')} 的${nw('贡献者')}。`,
-    `之前在小米做大模型${nw('端侧量化部署')}，在${nw('斯年智驾')}做自动驾驶${nw('感知、定位')}与${nw('车端推理部署')}；硕士毕业于${nw(edu.school.zh)}。`,
-    `研究兴趣是 ${b('Agentic RL')}、${b('Agent Harness')}、${b('RL Infra')} 和${b('递归自我改进（RSI）')}。这里放我的论文、项目，以及读论文、${nw('读代码留下的')} ${notesLink('AI 笔记')}。`,
+    `我在百度研究大模型强化学习与训练系统，是开源 Agentic RL 框架 ${loongsage} 的${nw('核心开发者')}，也是 ${prProjects.map(nw).join('、')} 的${nw('贡献者')}。`,
+    `我关注智能体如何从可验证的反馈中学习，以及如何协同设计训练与推理系统，让长轨迹训练更高效。我也在探索智能体的运行环境（Agent Harness）如何影响学习，以及递归自我改进（RSI）能否持续。`,
+    `此前在小米做大模型端侧量化与部署，在${nw('斯年智驾')}做自动驾驶感知与定位。硕士毕业于${nw(edu.school.zh)}。`,
   ],
   en: [
-    `I'm a machine learning engineer in Baidu's AI Computing Department (Reinforcement Learning Team), working on RL post-training for LLMs and the training systems behind it. I'm a core developer of ${loongsage}, an open-source agentic RL framework, and a contributor to ${listEn(prProjects)}.`,
-    `Before that, I quantized and deployed LLMs on mobile devices at Xiaomi, and built perception, localization and on-vehicle inference for autonomous port trucks at Senior Auto. I hold an M.Eng. from ${edu.school.en}.`,
-    `My research interests are ${b('agentic RL')}, ${b('agent harnesses')}, ${b('RL infrastructure')} and ${b('recursive self-improvement (RSI)')}. Here you'll find my papers, projects and the ${notesLink('AI notes')} I keep while reading papers and code.`,
+    `I'm a research engineer at Baidu working on reinforcement learning for large language models and the systems that make it scalable. I'm a core developer of ${loongsage}, an open-source framework for agentic RL, and a contributor to ${listEn(prProjects)}.`,
+    `I study how agents learn from verifiable feedback and how to co-design training and inference systems for efficient long-horizon RL. I'm also interested in how agent harnesses shape learning and what makes recursive self-improvement (RSI) sustainable.`,
+    `Previously, I worked on on-device LLM quantization at Xiaomi and autonomous driving at Senior Auto. I received my M.Eng. from ${edu.school.en}.`,
   ],
 }[lang];
 
@@ -143,8 +145,8 @@ const links = [
       <PaperList lang={lang} />
     </Section>
 
-    <Section title={t.recentNotes[lang]} href={localePath(lang, '/notes/')} more={t.all[lang]}>
-      <NoteList lang={lang} notes={notes} dateField="added" showTopic />
+    <Section title={t.selectedWriting[lang]} href={localePath(lang, '/notes/')} more={t.allNotes[lang]}>
+      <NoteList lang={lang} notes={selectedWriting} showTopic />
     </Section>
   </div>
 </Base>

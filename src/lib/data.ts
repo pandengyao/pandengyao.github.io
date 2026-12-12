@@ -11,6 +11,7 @@ export type Link = { label: Text; url: string; cv?: boolean };
 
 export interface Experience {
   org: L10n;
+  earlier?: boolean;
   /** Official site of the company, linked on the website only. */
   url?: Text;
   dept: L10n;
@@ -30,6 +31,8 @@ export interface Paper {
   venue: string;
   year: number;
   note?: L10n;
+  idea: L10n;
+  contribution: L10n;
   links: Link[];
   bibtex: string;
   /** Illustration shown under the paper on the site (not in the PDF). */
@@ -65,7 +68,14 @@ export interface CV {
   summary: L10n;
   experience: Experience[];
   papers: Paper[];
-  opensource: { repo: string; name: string; pr: number; status: 'merged' | 'open' | 'closed'; title: L10n }[];
+  opensource: {
+    repo: string;
+    name: string;
+    pr: number;
+    status: 'merged' | 'open' | 'closed';
+    title: L10n;
+    adoptedBy?: { pr: number; comment: number }[];
+  }[];
   awards: { year: number; title: L10n; detail?: L10n; url?: string; cv?: boolean }[];
   education: {
     school: L10n;

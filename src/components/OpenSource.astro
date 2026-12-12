@@ -1,7 +1,6 @@
 ---
 /**
- * Upstream PRs in one sentence, each project name linking to its PR. PRs are kept low-key on
- * purpose (owner, 2026-12-12); closed ones are left out, as in the PDF.
+ * Separate direct merges from work credited in another author's PR.
  */
 import { cv } from '../lib/data';
 import type { Lang } from '../i18n';
@@ -24,3 +23,19 @@ const html = zh
 ---
 
 <p class="leading-relaxed text-fg-2" set:html={html} />
+{
+  cv.opensource.map((pr) => pr.adoptedBy && (
+    <p class="mt-2 leading-relaxed text-fg-2">
+      {zh ? '我在 ' : 'My changes in '}
+      <a class="link" href={`https://github.com/${pr.repo}/pull/${pr.pr}`} target="_blank" rel="noopener">{pr.name} #{pr.pr}</a>
+      {zh ? ' 中对 DeepEP 的部分改动被已合并的 ' : ' for DeepEP were partly incorporated into merged PRs '}
+      {pr.adoptedBy.map((ref, i) => (
+        <>
+          {i > 0 && (zh ? ' 和 ' : ' and ')}
+          <a class="link" href={`https://github.com/${pr.repo}/pull/${ref.pr}#issuecomment-${ref.comment}`} target="_blank" rel="noopener">#{ref.pr}</a>
+        </>
+      ))}
+      {zh ? ' 采用。' : '.'}
+    </p>
+  ))
+}

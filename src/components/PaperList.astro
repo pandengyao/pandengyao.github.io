@@ -63,6 +63,16 @@ const me = 'Pandeng Yao';
               {p.note && <p class="mt-0.5 text-fg-2">{tx(p.note, lang)}</p>}
             </div>
 
+            <dl class="mt-3 space-y-1.5 text-[0.9375rem] leading-relaxed text-pretty text-fg-2">
+              <div>
+                <dt class="mr-2 inline font-medium text-fg">{t.keyIdea[lang]}</dt>
+                <dd class="inline">{p.idea[lang]}</dd>
+              </div>
+              <div>
+                <dt class="mr-2 inline font-medium text-fg">{t.myContribution[lang]}</dt>
+                <dd class="inline">{p.contribution[lang]}</dd>
+              </div>
+            </dl>
             <div class="mt-4 flex flex-wrap gap-2">
               {p.links.map((l) => (
                 <a href={l.url} target="_blank" rel="noopener" class="chip">

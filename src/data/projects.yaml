@@ -14,6 +14,18 @@
     - { label: { zh: 论文, en: Paper }, url: "https://arxiv.org/abs/2610.16352" }
     - { label: { zh: 文档, en: Docs }, url: "http://docs.loongsage.org/" }
 
+- name: KODA-35B
+  repo: baidu-baige/KODA
+  role: { zh: 核心研发, en: Core contributor }
+  year: 2026
+  desc:
+    zh: 基于 Qwen3.6-35B-A3B 的 CUDA 内核生成与优化模型。智能体根据编译结果、数值校验和性能反馈多轮修改代码。我参与了任务建模和分层奖励设计。
+    en: A CUDA kernel optimization model based on Qwen3.6-35B-A3B. The agent revises code using compiler output, numerical checks and profiling feedback. I worked on task design and tiered rewards.
+  tags: [CUDA, Agentic RL, KernelBench]
+  links:
+    - { label: Hugging Face, url: "https://huggingface.co/Baidu-Baige/KODA-35B" }
+    - { label: { zh: Agent 代码, en: Agent code }, url: "https://github.com/baidu-baige/KODA" }
+
 - name: Open LLM Notes
   repo: pandengyao/open-llm-notes
   year: 2026

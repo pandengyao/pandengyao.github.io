@@ -7,7 +7,7 @@ export type L10n<T = string> = { zh: T; en: T };
 export const t = {
   siteName: { zh: 'Pandeng Yao', en: 'Pandeng Yao' },
   /** Research directions after the name in the home page title (browser tab, search results, share cards). */
-  siteKeywords: { zh: 'Agentic RL、Agent Harness、RL Infra、RSI', en: 'Agentic RL, Agent Harness, RL Infra, RSI' },
+  siteKeywords: { zh: '智能体强化学习与机器学习系统', en: 'Agentic RL & ML Systems' },
   nav: {
     notes: { zh: '笔记', en: 'Notes' },
     projects: { zh: '项目', en: 'Projects' },
@@ -21,6 +21,9 @@ export const t = {
   switchLangShort: { zh: 'EN', en: '中' },
   theme: { zh: '切换亮暗模式', en: 'Toggle theme' },
   papers: { zh: '论文', en: 'Papers' },
+  keyIdea: { zh: '核心思路', en: 'Key idea' },
+  myContribution: { zh: '我的贡献', en: 'My contribution' },
+  selectedWriting: { zh: '精选文章', en: 'Selected Writing' },
   highlights: { zh: '代表工作', en: 'Selected work' },
   experience: { zh: '经历', en: 'Experience' },
   openSource: { zh: '开源贡献', en: 'Open source' },

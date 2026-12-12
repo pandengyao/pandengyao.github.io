@@ -26,8 +26,8 @@ const fullTitle = title ? `${title} · ${site}` : `${site} · ${t.siteKeywords[l
 const desc =
   description ??
   (lang === 'zh'
-    ? 'Pandeng Yao 的个人主页：大模型后训练，Agentic RL、Agent Harness、RL Infra 与递归自我改进（RSI）；论文、项目与 AI 笔记。'
-    : 'Pandeng Yao, machine learning engineer working on LLM post-training: agentic RL, agent harnesses, RL infrastructure and recursive self-improvement. Papers, projects and AI notes.');
+    ? 'Pandeng Yao，百度研究工程师，关注智能体强化学习与机器学习系统。这里收录了我的论文、开源项目和技术笔记。'
+    : 'Pandeng Yao, research engineer at Baidu working on agentic RL and ML systems. Papers, open-source projects and technical writing.');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const zhUrl = new URL(lang === 'zh' ? Astro.url.pathname : (alt ?? localePath('zh')), Astro.site);
 const enUrl = new URL(lang === 'en' ? Astro.url.pathname : (alt ?? localePath('en')), Astro.site);
