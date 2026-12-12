@@ -23,9 +23,8 @@ const edu = cv.education[0];
 // Chinese may break between any two characters: keep names and terms whole so a line never
 // splits a word such as 核心开发者. `text-pretty` on the paragraphs avoids a stub last line.
 const nw = (s: string) => `<span class="whitespace-nowrap">${s}</span>`;
-// Research interests are set in bold inside the intro, as on plain academic home pages.
 // Agent harnesses and RSI are interests the owner asked to show (2026-12-12), not CV claims.
-const b = (s: string) => `<strong class="font-semibold whitespace-nowrap text-fg">${s}</strong>`;
+const b = (s: string) => `<strong class="font-medium whitespace-nowrap text-fg">${s}</strong>`;
 // Every project with a PR, merged ones first ("contributor" for all of them: owner's wording, 2026-12-12).
 const prProjects = [
   ...new Set([...cv.opensource].sort((x, y) => Number(y.status === 'merged') - Number(x.status === 'merged')).map((p) => p.name)),
@@ -57,57 +56,58 @@ const links = [
 ---
 
 <Base lang={lang}>
-  <!--
-    Wide screens: photo, role, place and links in the left column (the same 10rem rail the section
-    titles use below), name and intro on the right. Phones: photo, name, intro, then the links in a row.
-  -->
-  <section class="fade-in grid gap-x-12 gap-y-7 pt-10 sm:pt-16 lg:grid-cols-[10rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
-    <Image
-      src={avatar}
-      alt=""
-      width={128}
-      height={128}
-      densities={[1, 2]}
-      quality={85}
-      class="size-24 rounded-full border border-rule bg-surface object-cover sm:size-28 lg:col-start-1 lg:row-start-1 lg:mt-1 lg:size-32"
-      loading="eager"
-    />
-
-    <div class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-      <h1 lang="en" class="font-serif text-[2.625rem] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-[3.25rem]">{cv.basics.name}</h1>
-      <p class="mt-3 font-serif text-[1.25rem] text-muted italic">{cv.basics.tagline}</p>
-
-      <div class="mt-8 max-w-[38rem] space-y-4 text-[1.0625rem] leading-[1.85] text-pretty text-fg-2">
-        {intro.map((p) => <p set:html={p} />)}
+  <!-- On phones the two columns share a grid so the contact links precede the introduction. -->
+  <section class="fade-in grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 pt-8 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-x-8 md:pt-12 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-x-12 lg:pt-16">
+    <div class="contents text-sm md:block">
+      <Image
+        src={avatar}
+        alt=""
+        width={128}
+        height={128}
+        densities={[1, 2]}
+        quality={85}
+        class="row-span-2 size-20 self-center rounded-full border border-rule bg-surface object-cover max-[360px]:size-[4.75rem] md:mt-1 md:size-28 lg:size-32 dark:brightness-90"
+        loading="eager"
+      />
+      <div class="col-start-2 row-start-2 mt-2 md:mt-7">
+        <p class="font-medium text-fg">{cv.basics.title[lang]} <span class="whitespace-nowrap">@ {now.org[lang]}</span></p>
+        <p class="mt-1 flex items-center gap-1.5 text-muted">
+          <Icon name="pin" size={14} />
+          {cv.basics.location[lang]}
+        </p>
       </div>
-    </div>
-
-    <div class="text-[0.875rem] lg:col-start-1 lg:row-start-2">
-      <p class="font-medium text-fg">{cv.basics.title[lang]} <span class="whitespace-nowrap">@ {now.org[lang]}</span></p>
-      <p class="mt-1 inline-flex items-center gap-1.5 text-muted">
-        <Icon name="pin" size={14} />
-        {cv.basics.location[lang]}
-      </p>
-      <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2.5 lg:flex-col">
+      <ul class="col-span-2 mt-4 flex items-center justify-between border-y border-rule py-1 md:flex-col md:items-start md:gap-2.5 md:border-0 md:py-0">
         {
           links.map((l) => (
             <li>
               <a
                 href={l.href}
-                class="quiet inline-flex items-center gap-2 text-fg-2"
+                aria-label={l.label}
+                title={l.label}
+                class="inline-flex size-11 items-center justify-center gap-2 rounded-md text-fg-2 transition-colors hover:text-accent max-md:hover:bg-bg-soft md:size-auto"
                 {...(l.ext ? { target: '_blank', rel: 'me' in l ? 'noopener me' : 'noopener' } : {})}
               >
-                <Icon name={l.icon} size={14} class="text-muted" />
-                {l.label}
+                <Icon name={l.icon} size={18} class="md:size-3.5 md:text-muted" />
+                <span class="hidden md:inline">{l.label}</span>
               </a>
             </li>
           ))
         }
       </ul>
     </div>
+
+    <div class="contents md:block">
+      <div class="col-start-2 row-start-1">
+        <h1 lang="en" class="font-serif text-[2rem] leading-[1.05] font-semibold tracking-[-0.02em] min-[375px]:text-[2.125rem] md:text-[2.75rem] lg:text-[3.25rem]">{cv.basics.name}</h1>
+        <p class="mt-1 font-serif text-base text-muted italic md:mt-3 md:text-xl">{cv.basics.tagline}</p>
+      </div>
+      <div class="col-span-2 mt-5 max-w-[38rem] space-y-3 leading-[1.75] text-pretty text-fg-2 md:mt-8 md:space-y-4 md:text-[1.0625rem] md:leading-[1.85]">
+        {intro.map((p) => <p set:html={p} />)}
+      </div>
+    </div>
   </section>
 
-  <div class="mt-16 space-y-16 sm:mt-20 lg:space-y-[4.5rem]">
+  <div class="mt-12 space-y-16 md:mt-16 lg:mt-20 lg:space-y-[4.5rem]">
     <Section title={t.highlights[lang]}>
       <Highlights lang={lang} />
     </Section>

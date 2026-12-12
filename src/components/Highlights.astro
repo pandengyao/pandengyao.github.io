@@ -20,9 +20,9 @@ const items = await Promise.all(highlights.map(async (h) => ({ ...h, starCount: 
     items.map((h) => (
       <li class="py-5 first:pt-0 last:pb-0">
         <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 class="text-[1.0625rem] font-medium text-fg">
+          <h3 class="text-lg font-semibold text-fg">
             {tx(h.title, lang)}
-            {h.role && <span class="font-normal text-muted"> · {tx(h.role, lang)}</span>}
+            {h.role && <span class="text-[0.9375rem] font-normal whitespace-nowrap text-muted"> · {tx(h.role, lang)}</span>}
           </h3>
           {h.starCount != null && h.starCount >= 10 && (
             <span class="meta inline-flex items-center gap-1" title="GitHub stars">
