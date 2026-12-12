@@ -1,61 +1,37 @@
 # pandengyao.github.io
 
-Personal website of Pandeng Yao: <https://pandengyao.github.io>
+Personal website of Pandeng Yao: <https://pandengyao.github.io> (English at `/`, Chinese at `/zh/`).
 
-English at `/`, Chinese at `/zh/` (old `/en/…` links redirect from the 404 page). Built with [Astro](https://astro.build), deployed to GitHub Pages by GitHub Actions.
+Built with [Astro](https://astro.build). GitHub Actions deploys it to GitHub Pages on every push to `main`, and every 6 hours to pick up new notes.
 
-## Where things live
+## Where to edit
 
 | What | Where |
 | --- | --- |
-| Profile, experience, papers, awards, skills | `src/data/cv.yaml` (feeds the About page **and** the PDF CV) |
+| About page and both PDF CVs | `src/data/cv.yaml` |
 | Projects | `src/data/projects.yaml` |
-| Paper illustrations | `public/papers/`, referenced by `media` in `cv.yaml`. Third-party files keep their licence next to them |
-| Notes | Not in this repo. Read at build time from [ai-garden](https://github.com/pandengyao/ai-garden) |
-| Page templates | `src/views/`, routes in `src/pages/` |
-| Colours, fonts, note typography | `src/styles/global.css` |
-| UI strings in both languages | `src/i18n.ts` |
+| UI strings (zh / en) | `src/i18n.ts` |
+| Pages and styles | `src/views/`, `src/pages/`, `src/styles/global.css` |
+| Notes | [ai-garden](https://github.com/pandengyao/ai-garden), pulled in at build time by `scripts/sync-notes.mjs` |
 
-## Local development
+## Develop
 
 ```bash
 npm install
-npm run dev        # clones ai-garden into .ai-garden/ on first run
-npm run cv         # builds public/cv/*.pdf (needs tectonic and Noto CJK fonts)
-npm run build      # full build plus the Pagefind search index
-npm run preview
+npm run dev     # clones ai-garden into .ai-garden/ on first run
+npm run cv      # PDF CVs into public/cv/
+npm run build   # site plus the Pagefind search index
 ```
 
-To preview unpublished notes, point the build at a local ai-garden checkout: `AI_GARDEN_DIR=../ai-garden npm run dev`.
+The CV needs Tectonic and the Noto CJK fonts: `brew install tectonic` and `brew install --cask font-noto-serif-cjk-sc font-noto-sans-cjk-sc`.
 
-The CV needs [Tectonic](https://tectonic-typesetting.github.io) and the Noto CJK fonts:
+To preview unpublished notes from a local checkout: `AI_GARDEN_DIR=../ai-garden npm run dev`.
 
-```bash
-brew install tectonic
-brew install --cask font-noto-serif-cjk-sc font-noto-sans-cjk-sc
-```
+<details>
+<summary>Optional: rebuild as soon as ai-garden changes</summary>
 
-## How notes get here
-
-`scripts/sync-notes.mjs` reads `notes/<topic>/X.md` and `X_en.md` from ai-garden and writes `src/content/notes/` (git-ignored). It never writes to ai-garden. It:
-
-- takes the H1 as the title and drops the `中文 | English` switcher line
-- reads the source link and date from the metadata list, and the one-line summary from the topic README
-- converts GitHub math (`` $`x`$ ``, ```` ```math ````) for KaTeX
-- rewrites links between notes to site URLs and copies `img/` so Astro can optimise the images
-- takes "date added" from ai-garden's git history
-
-Notes not listed in a topic README (chapter files such as `X-Ch04.md`) get pages but stay out of lists and RSS.
-
-## Deploying
-
-Every push to `main` builds and deploys. The workflow also rebuilds every 6 hours, so new ai-garden notes appear within a few hours.
-
-For instant updates, ai-garden can trigger a rebuild on push:
-
-1. Create a fine-grained personal access token with access to **this repo only** and the permission **Contents: Read and write**.
-2. In ai-garden, add it as an Actions secret named `SITE_DISPATCH_TOKEN`.
-3. In ai-garden, add `.github/workflows/notify-site.yml`:
+1. Create a fine-grained token with access to this repo only and the permission **Contents: Read and write**.
+2. In ai-garden, save it as the Actions secret `SITE_DISPATCH_TOKEN` and add `.github/workflows/notify-site.yml`:
 
 ```yaml
 name: Notify site
@@ -75,4 +51,4 @@ jobs:
             -d '{"event_type":"ai-garden-updated"}'
 ```
 
-`/open-llm-notes/` is a separate project site ([open-llm-notes](https://github.com/pandengyao/open-llm-notes)); this repo must never create a path with that name.
+</details>
