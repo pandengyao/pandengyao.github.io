@@ -1,51 +1,39 @@
-# Home page highlight cards (website only), in display order.
-# Every number comes from cv.yaml or from the public page the card links to: change it there first.
-# A metric with `stars: owner/repo` shows the live GitHub star count instead of a fixed value.
+# Home page "Selected work" list (website only), in display order.
+# Every number comes from cv.yaml or from the public page the item links to: change it there first.
+# `stars: owner/repo` shows the live GitHub star count after the title.
+# `desc` takes inline **bold** and [text](url); numbers are set in bold.
 
 - title: LoongSage
-  kind: { zh: 开源 RL 框架, en: Open-source RL framework }
   role: { zh: 核心开发者, en: Core developer }
+  stars: baidu-baige/LoongSage
   desc:
     zh: 生产级 Agentic RL 训练框架：训练、Rollout、环境与 Reward 全异步解耦，支撑长轨迹多轮 Agent 训练。
     en: A production-grade agentic RL framework with training, rollout, environments and rewards fully asynchronous, built for long-horizon multi-turn agents.
-  metrics:
-    - { stars: baidu-baige/LoongSage, label: { zh: GitHub Star, en: GitHub stars } }
   links:
     - { label: GitHub, url: "https://github.com/baidu-baige/LoongSage" }
     - { label: arXiv, url: "https://arxiv.org/abs/2610.16352" }
     - { label: { zh: 文档, en: Docs }, url: "http://docs.loongsage.org/" }
 
 # Released by the owner's team; the owner contributed to it (confirmed 2026-12-12). It came out of the
-# "Agentic RL for CUDA kernel generation" work in cv.yaml.
+# "Agentic RL for CUDA kernel generation" work in cv.yaml. KernelBench (270 problems) numbers from the
+# model card, checked 2026-12-12.
 - title: KODA-35B
-  kind: { zh: 开源模型, en: Open-weight model }
   role: { zh: 参与, en: Contributor }
   desc:
-    zh: 团队发布的 CUDA Kernel 生成与优化模型，基于 Qwen3.6-35B-A3B，用编译、正确性与性能反馈做多轮 Agentic RL 训练。
-    en: Our team's CUDA kernel generation and optimization model, built on Qwen3.6-35B-A3B and trained with multi-turn agentic RL on compiler, correctness and profiler feedback.
-  # KernelBench (270 problems) from the model card, checked 2026-12-12.
-  metrics:
-    - { value: 95.6%, label: { zh: KernelBench 正确率, en: KernelBench correctness }, note: { zh: 基座模型 60.4%, en: base model 60.4% } }
-    - { value: 3.15×, label: { zh: 中位加速比, en: median speedup } }
+    zh: 团队发布的 CUDA Kernel 生成与优化模型，基于 Qwen3.6-35B-A3B，用编译、正确性与性能反馈做多轮 Agentic RL 训练。KernelBench 正确率 **95.6%**（基座模型 60.4%），中位加速比 **3.15×**。
+    en: Our team's CUDA kernel generation and optimization model, built on Qwen3.6-35B-A3B and trained with multi-turn agentic RL on compiler, correctness and profiler feedback. **95.6%** correctness on KernelBench (base model 60.4%) and a **3.15×** median speedup.
   links:
     - { label: Hugging Face, url: "https://huggingface.co/Baidu-Baige/KODA-35B" }
     - { label: { zh: Agent 代码, en: Agent code }, url: "https://github.com/baidu-baige/KODA" }
 
 - title: { zh: Qwen3-VL 视频后训练, en: Video post-training on Qwen3-VL }
-  kind: { zh: 后训练, en: Post-training }
   role: Owner
   desc:
-    zh: 视频分割与理解任务的 SFT → RLVR 两阶段训练，设计多维可验证 Reward，并按 Bad Case 迭代 Reward 与数据分布。
-    en: Two-stage SFT → RLVR for video segmentation and understanding, with multi-dimensional verifiable rewards iterated from failure analysis.
-  metrics:
-    - { value: +9 pp, label: { zh: 视频理解准确率, en: video understanding accuracy }, note: { zh: 约 63% → 72%, en: about 63% → 72% } }
+    zh: 视频分割与理解任务的 SFT → RLVR 两阶段训练，设计多维可验证 Reward，并按 Bad Case 迭代 Reward 与数据分布。视频理解准确率约 63% → 72%（**+9 个百分点**）。
+    en: Two-stage SFT → RLVR for video segmentation and understanding, with multi-dimensional verifiable rewards iterated from failure analysis. Video understanding accuracy rose from about 63% to 72% (**+9 pp**).
 
 - title: { zh: 训推协同优化, en: Training–inference co-optimization }
-  kind: { zh: RL 训练系统, en: RL training systems }
   role: { zh: 核心开发者, en: Core developer }
   desc:
-    zh: 在 LoongSage 中为 DeepSeek MoE 做 W4AFP8 量化 Rollout，并基于 Rollout 专家路由（R3）做训练侧 EPLB。
-    en: In LoongSage, W4AFP8 quantized rollout for DeepSeek MoE, and training-side expert load balancing driven by rollout expert routing (R3).
-  metrics:
-    - { value: ~40%, label: { zh: Decode 吞吐提升, en: higher decode throughput } }
-    - { value: ~50%, label: { zh: MoE 权重显存降低, en: less MoE weight memory } }
+    zh: 在 LoongSage 中为 DeepSeek MoE 做 W4AFP8 量化 Rollout，Decode 吞吐提升约 **40%**、MoE 权重显存降低约 **50%**；基于 Rollout 专家路由（R3）做训练侧 EPLB，训练效率提升约 **10%**。
+    en: In LoongSage, W4AFP8 quantized rollout for DeepSeek MoE, with about **40%** higher decode throughput and **50%** less MoE weight memory; training-side expert load balancing driven by rollout expert routing (R3), about **10%** faster training.

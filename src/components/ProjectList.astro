@@ -5,12 +5,11 @@ import { localePath, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
-  featuredOnly?: boolean;
   variant?: 'compact' | 'full';
 }
 
-const { lang, featuredOnly = false, variant = 'compact' } = Astro.props;
-const list: Project[] = featuredOnly ? projects.filter((p) => p.featured) : projects;
+const { lang, variant = 'compact' } = Astro.props;
+const list: Project[] = projects;
 const withStars = await Promise.all(list.map(async (p) => ({ ...p, stars: await stars(p.repo) })));
 const ext = (url: string) => (url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 // Site-internal links (e.g. /notes/) point at the page in the reader's language.

@@ -55,7 +55,6 @@ export interface CV {
     title: L10n;
     specialty: L10n;
     tagline: string;
-    focus: L10n;
     location: L10n;
     email: string;
     website: string;
@@ -88,20 +87,18 @@ export interface Project {
   repo?: string;
   role?: L10n;
   year: number;
-  featured: boolean;
   desc: L10n;
   tags: string[];
   links: Link[];
 }
 
-/** A card in the home page's highlights. */
+/** An item in the home page's "Selected work" list. */
 export interface Highlight {
   title: Text;
-  kind: L10n;
   role?: Text;
+  /** `owner/repo`: show the repo's live GitHub star count after the title. */
+  stars?: string;
   desc: L10n;
-  /** A fixed `value`, or `stars` to show the repo's live GitHub star count; `note` is a smaller second line. */
-  metrics?: (({ value: string } | { stars: string }) & { label: L10n; note?: L10n })[];
   links?: Link[];
 }
 

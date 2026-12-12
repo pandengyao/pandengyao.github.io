@@ -15,9 +15,6 @@ basics:
   # What the title is about, shown after it on the About page and the PDF header.
   specialty: { zh: LLM 后训练与 RL 训练系统, en: LLM post-training & RL systems }
   tagline: Co-evolving with Algorithms.
-  # Research focus for the home page (website only). Agent harnesses and RSI are current research
-  # interests the owner asked to show (2026-12-12); they are not CV claims.
-  focus: { zh: LLM 后训练 · Agentic RL · Agent Harness · RL Infra · RSI, en: LLM post-training · agentic RL · agent harnesses · RL infra · RSI }
   location: { zh: 北京, en: 'Beijing, China' }
   # No "open to relocation" line: the site is for being known and reachable, not a job search (owner, 2026-12-12).
   email: pandeng.yao@outlook.com

@@ -10,8 +10,8 @@ Built with [Astro](https://astro.build). GitHub Actions deploys it to GitHub Pag
 | --- | --- |
 | About page and both PDF CVs | `src/data/cv.yaml` |
 | Projects | `src/data/projects.yaml` |
-| Highlight cards on the home page | `src/data/highlights.yaml` |
-| Photo on the About page | `src/assets/avatar.jpg` (replace with any square image) |
+| Selected work on the home page | `src/data/highlights.yaml` |
+| Photo on the home and About pages | `src/assets/avatar.jpg` (replace with any square image) |
 | UI strings (zh / en) | `src/i18n.ts` |
 | Pages and styles | `src/views/`, `src/pages/`, `src/styles/global.css` |
 | Notes | [ai-garden](https://github.com/pandengyao/ai-garden), pulled in at build time by `scripts/sync-notes.mjs` |
