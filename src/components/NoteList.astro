@@ -23,12 +23,13 @@ const { lang, notes, dateField = 'date', showTopic = false, showSummary = false 
           <a
             href={noteUrl(n)}
             class:list={[
-              'group grid gap-x-5',
+              // Phones: one column, the date above the title; the topic column is dropped.
+              'group grid gap-x-5 max-sm:grid-cols-1',
               showSummary ? 'py-5' : 'py-3.5',
-              showTopic ? 'grid-cols-[3rem_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto] max-sm:grid-cols-1',
+              showTopic ? 'grid-cols-[3rem_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)_auto]',
             ]}
           >
-            {showTopic && <span class="meta pt-[0.2rem]">{formatDate(d, lang, 'short')}</span>}
+            {showTopic && <span class="meta pt-[0.2rem] max-sm:mb-1 max-sm:pt-0">{formatDate(d, lang, 'short')}</span>}
             <span class="min-w-0">
               <span class:list={['block leading-relaxed text-fg transition-colors group-hover:text-accent', showSummary && 'font-medium']}>
                 {displayTitle(n)}

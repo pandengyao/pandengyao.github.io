@@ -20,10 +20,13 @@ const notes = recentNotes(await getNotes(lang), 6);
 const now = cv.experience[0];
 const edu = cv.education[0];
 
+// Chinese may break between any two characters: keep names and terms whole so a line never
+// splits a word such as 核心开发者. `text-pretty` on the paragraphs avoids a stub last line.
+const nw = (s: string) => `<span class="whitespace-nowrap">${s}</span>`;
 const intro = {
   zh: [
-    `大模型算法工程师，在百度 AI 计算部强化学习组做 LLM 的 RL 后训练和 RL 训练系统，是开源 Agentic RL 框架 <a class="link" href="https://github.com/baidu-baige/LoongSage" target="_blank" rel="noopener">LoongSage</a> 的核心开发者。`,
-    `之前在小米做大模型端侧量化部署，在斯年智驾做自动驾驶感知、定位与车端推理部署。这里放我的论文、项目，以及读论文、读代码留下的 <a class="link" href="${localePath('zh', '/notes/')}">AI 笔记</a>。`,
+    `大模型算法工程师，在百度 ${nw('AI 计算部')}${nw('强化学习组')}做 LLM 的 ${nw('RL 后训练')}和 ${nw('RL 训练系统')}，是开源 Agentic RL 框架 <a class="link" href="https://github.com/baidu-baige/LoongSage" target="_blank" rel="noopener">LoongSage</a> 的${nw('核心开发者')}。`,
+    `之前在小米做大模型${nw('端侧量化部署')}，在${nw('斯年智驾')}做自动驾驶${nw('感知、定位')}与${nw('车端推理部署')}。这里放我的论文、项目，以及读论文、${nw('读代码留下的')} <a class="link whitespace-nowrap" href="${localePath('zh', '/notes/')}">AI 笔记</a>。`,
   ],
   en: [
     `I'm a machine learning engineer in Baidu's AI Computing Department (Reinforcement Learning Team), working on RL post-training for LLMs and the training systems behind it. I'm a core developer of <a class="link" href="https://github.com/baidu-baige/LoongSage" target="_blank" rel="noopener">LoongSage</a>, an open-source agentic RL framework.`,
@@ -63,7 +66,7 @@ const social = [
       <h1 lang="en" class="mt-4 font-serif text-[2.625rem] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-[3.25rem]">{cv.basics.name}</h1>
       <p class="mt-3 font-serif text-[1.25rem] text-muted italic">{cv.basics.tagline}</p>
 
-      <div class="mt-8 max-w-[38rem] space-y-4 text-[1.0625rem] leading-[1.85] text-fg-2">
+      <div class="mt-8 max-w-[38rem] space-y-4 text-[1.0625rem] leading-[1.85] text-pretty text-fg-2">
         {intro.map((p) => <p set:html={p} />)}
       </div>
 

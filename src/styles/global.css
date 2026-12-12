@@ -113,8 +113,9 @@ body {
 }
 
 /* Chinese headings: CJK glyphs are already tightly set, so no negative tracking.
-   (English names inside Chinese pages carry lang="en" and keep it.) */
-:lang(zh) :is(h1, h2, h3, h4) {
+   Matched on the heading's own language, so an English heading on a Chinese page
+   (the name, marked lang="en") keeps the same tracking as on the English page. */
+:is(h1, h2, h3, h4):lang(zh) {
   letter-spacing: 0;
 }
 
