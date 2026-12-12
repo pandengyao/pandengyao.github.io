@@ -1,6 +1,7 @@
 import { load } from 'js-yaml';
 import cvRaw from '../data/cv.yaml?raw';
 import projectsRaw from '../data/projects.yaml?raw';
+import highlightsRaw from '../data/highlights.yaml?raw';
 import notesIndex from '../data/notes-index.json';
 import type { L10n, Lang } from '../i18n';
 
@@ -56,7 +57,6 @@ export interface CV {
     tagline: string;
     focus: L10n;
     location: L10n;
-    availability: L10n;
     email: string;
     website: string;
     github: string;
@@ -94,8 +94,20 @@ export interface Project {
   links: Link[];
 }
 
+/** A card in the home page's highlights. */
+export interface Highlight {
+  title: Text;
+  kind: L10n;
+  role?: Text;
+  desc: L10n;
+  /** A fixed `value`, or `stars` to show the repo's live GitHub star count; `note` is a smaller second line. */
+  metrics?: (({ value: string } | { stars: string }) & { label: L10n; note?: L10n })[];
+  links?: Link[];
+}
+
 export const cv = load(cvRaw) as CV;
 export const projects = load(projectsRaw) as Project[];
+export const highlights = load(highlightsRaw) as Highlight[];
 export { notesIndex };
 
 /** Picks the right language from a `{ zh, en }` value; plain strings pass through. */

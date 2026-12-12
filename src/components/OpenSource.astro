@@ -1,5 +1,9 @@
 ---
-import { cv, tx } from '../lib/data';
+/**
+ * Upstream PRs in one sentence, each project name linking to its PR. PRs are kept low-key on
+ * purpose (owner, 2026-12-12); closed ones are left out, as in the PDF.
+ */
+import { cv } from '../lib/data';
 import type { Lang } from '../i18n';
 
 interface Props {
@@ -7,43 +11,16 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const label = {
-  merged: { zh: '已合并', en: 'Merged' },
-  open: { zh: '审阅中', en: 'Open' },
-  closed: { zh: '未合并', en: 'Closed' },
-};
-const order = { merged: 0, open: 1, closed: 2 };
-const prs = [...cv.opensource].sort((a, b) => order[a.status] - order[b.status]);
+const zh = lang === 'zh';
+const link = (pr: (typeof cv.opensource)[number]) =>
+  `<a class="link" href="https://github.com/${pr.repo}/pull/${pr.pr}" target="_blank" rel="noopener">${pr.name}</a>`;
+const names = (status: 'merged' | 'open') => cv.opensource.filter((p) => p.status === status).map(link);
+const listEn = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+const merged = names('merged');
+const open = names('open');
+const html = zh
+  ? `向上游提交过修复：${merged.join('、')}（已合并）${open.length ? `，${open.join('、')}（审阅中）` : ''}。`
+  : `Upstream fixes to ${listEn(merged)} (merged)${open.length ? ` and ${listEn(open)} (in review)` : ''}.`;
 ---
 
-<ul class="divide-y divide-rule [&>li:first-child>a]:pt-0">
-  {
-    prs.map((pr) => (
-      <li>
-        <a
-          href={`https://github.com/${pr.repo}/pull/${pr.pr}`}
-          target="_blank"
-          rel="noopener"
-          class="group grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-3.5"
-        >
-          <span class="min-w-0">
-            <span class="meta">
-              <span class="text-muted">{pr.name}</span> #{pr.pr}
-            </span>
-            <span class="mt-1 block leading-relaxed text-fg transition-colors group-hover:text-accent">{tx(pr.title, lang)}</span>
-          </span>
-          <span
-            class:list={[
-              'mt-0.5 self-start rounded-full border px-2 py-px text-[0.75rem] whitespace-nowrap',
-              pr.status === 'merged' && 'border-transparent bg-accent/10 text-accent',
-              pr.status === 'open' && 'border-rule text-fg-2',
-              pr.status === 'closed' && 'border-transparent bg-bg-soft text-faint',
-            ]}
-          >
-            {label[pr.status][lang]}
-          </span>
-        </a>
-      </li>
-    ))
-  }
-</ul>
+<p class="leading-relaxed text-fg-2" set:html={html} />

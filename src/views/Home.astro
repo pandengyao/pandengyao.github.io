@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Highlights from '../components/Highlights.astro';
 import Icon from '../components/Icon.astro';
 import NoteList from '../components/NoteList.astro';
-import OpenSource from '../components/OpenSource.astro';
 import PaperList from '../components/PaperList.astro';
 import ProjectList from '../components/ProjectList.astro';
 import Section from '../components/Section.astro';
@@ -23,6 +23,13 @@ const edu = cv.education[0];
 // Chinese may break between any two characters: keep names and terms whole so a line never
 // splits a word such as 核心开发者. `text-pretty` on the paragraphs avoids a stub last line.
 const nw = (s: string) => `<span class="whitespace-nowrap">${s}</span>`;
+// One line naming the research directions, read before the longer intro; the directions are
+// parallel, none is the goal of another. Agent harnesses and RSI are research interests the
+// owner asked to show (2026-12-12), not CV claims.
+const lede = {
+  zh: `我研究大模型的 ${nw('Agentic RL')}、${nw('Agent Harness')}、${nw('RL Infra')} 和${nw('递归自我改进（RSI）')}。`,
+  en: 'I work on agentic RL, agent harnesses, RL infrastructure and recursive self-improvement (RSI) for LLMs.',
+}[lang];
 const intro = {
   zh: [
     `大模型算法工程师，在百度 ${nw('AI 计算部')}${nw('强化学习组')}做 LLM 的 ${nw('RL 后训练')}和 ${nw('RL 训练系统')}，是开源 Agentic RL 框架 <a class="link" href="https://github.com/baidu-baige/LoongSage" target="_blank" rel="noopener">LoongSage</a> 的${nw('核心开发者')}。`,
@@ -36,7 +43,8 @@ const intro = {
 
 // "At a glance": every line is derived from cv.yaml / projects.yaml.
 const core = projects.find((p) => p.role);
-const merged = [...new Set(cv.opensource.filter((p) => p.status === 'merged').map((p) => p.name))];
+// Every project with a PR, merged ones first ("contributor" for all of them: owner's wording, 2026-12-12).
+const prProjects = [...new Set([...cv.opensource].sort((a, b) => Number(b.status === 'merged') - Number(a.status === 'merged')).map((p) => p.name))];
 const listEn = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 const glance = [
   { k: t.glance.now[lang], v: `${now.org[lang]} · ${now.dept[lang]}` },
@@ -44,11 +52,11 @@ const glance = [
   {
     k: t.glance.openSource[lang],
     v: zh
-      ? `${core ? `${core.name} ${tx(core.role!, lang)}；` : ''}${merged.join('、')} 贡献者`
-      : `${core ? `${tx(core.role!, lang)} of ${core.name}; ` : ''}contributor to ${listEn(merged)}`,
+      ? `${core ? `${core.name} ${tx(core.role!, lang)}；` : ''}${prProjects.join('、')} 贡献者`
+      : `${core ? `${tx(core.role!, lang)} of ${core.name}; ` : ''}contributor to ${listEn(prProjects)}`,
   },
   { k: t.glance.education[lang], v: `${edu.school[lang]} · ${edu.degree[lang].replace(/（.*?）|\s*\(.*?\)/g, '')}` },
-  { k: t.glance.based[lang], v: cv.basics.location[lang], note: cv.basics.availability[lang] },
+  { k: t.glance.based[lang], v: cv.basics.location[lang] },
 ];
 
 const social = [
@@ -66,7 +74,9 @@ const social = [
       <h1 lang="en" class="mt-4 font-serif text-[2.625rem] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-[3.25rem]">{cv.basics.name}</h1>
       <p class="mt-3 font-serif text-[1.25rem] text-muted italic">{cv.basics.tagline}</p>
 
-      <div class="mt-8 max-w-[38rem] space-y-4 text-[1.0625rem] leading-[1.85] text-pretty text-fg-2">
+      <p class="mt-7 max-w-[38rem] text-[1.1875rem] leading-[1.6] font-medium text-pretty text-fg sm:text-[1.25rem]" set:html={lede} />
+
+      <div class="mt-5 max-w-[38rem] space-y-4 text-[1.0625rem] leading-[1.85] text-pretty text-fg-2">
         {intro.map((p) => <p set:html={p} />)}
       </div>
 
@@ -111,7 +121,6 @@ const social = [
                   <span class:list={[part.length <= 24 && 'whitespace-nowrap']}>{part}</span>
                 </>
               ))}
-              {g.note && <span class="mt-0.5 block text-accent">{g.note}</span>}
             </dd>
           </div>
         ))
@@ -120,6 +129,10 @@ const social = [
   </section>
 
   <div class="mt-16 space-y-16 sm:mt-20 lg:space-y-[4.5rem]">
+    <Section title={t.highlights[lang]}>
+      <Highlights lang={lang} />
+    </Section>
+
     <Section title={t.experience[lang]} href={localePath(lang, '/about/')} more={t.fullCv[lang]}>
       <ol class="border-l border-rule">
         {
@@ -153,10 +166,6 @@ const social = [
 
     <Section title={t.projects[lang]} href={localePath(lang, '/projects/')} more={t.all[lang]}>
       <ProjectList lang={lang} featuredOnly />
-    </Section>
-
-    <Section title={t.openSource[lang]}>
-      <OpenSource lang={lang} />
     </Section>
 
     <Section title={t.recentNotes[lang]} href={localePath(lang, '/notes/')} more={t.all[lang]}>

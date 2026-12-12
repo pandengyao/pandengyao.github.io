@@ -10,9 +10,20 @@ Built with [Astro](https://astro.build). GitHub Actions deploys it to GitHub Pag
 | --- | --- |
 | About page and both PDF CVs | `src/data/cv.yaml` |
 | Projects | `src/data/projects.yaml` |
+| Highlight cards on the home page | `src/data/highlights.yaml` |
+| Photo on the About page | `src/assets/avatar.jpg` (replace with any square image) |
 | UI strings (zh / en) | `src/i18n.ts` |
 | Pages and styles | `src/views/`, `src/pages/`, `src/styles/global.css` |
 | Notes | [ai-garden](https://github.com/pandengyao/ai-garden), pulled in at build time by `scripts/sync-notes.mjs` |
+
+## CV
+
+Content and layout are kept apart:
+
+- **Content** lives in `src/data/cv.yaml`, the single source for the About page and both PDFs. Every text is `{ zh, en }`; `**bold**` and `[text](url)` work in any text field.
+- `cv: false` on an item keeps it on the website only.
+- **Layout** (fonts, margins, colours, section styles and order) is the LaTeX template in `scripts/build-cv.mjs`.
+- `npm run cv` writes `public/cv/pandeng-yao-cv-{zh,en}.pdf`. Check that both still fit on two pages.
 
 ## Develop
 

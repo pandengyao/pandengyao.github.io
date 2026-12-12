@@ -112,8 +112,8 @@ function header(lang) {
   ].join('\\quad{\\color{rulec}|}\\quad ');
   return String.raw`
 {\fontsize{23}{28}\selectfont\bfseries ${escape(b.name)}}\hfill
-% Location and availability sit in the empty space right of the name.
-{\sffamily\small\color{muted}\begin{tabular}[b]{@{}r@{}}${escape(pick(b.location, lang))}\\ {\color{ink}${escape(pick(b.availability, lang))}}\end{tabular}}%
+% The location sits in the empty space right of the name.
+{\sffamily\small\color{muted}${escape(pick(b.location, lang))}}%
 \par
 \vspace{3pt}
 {\color{ink}${escape(pick(b.title, lang))}\enspace{\color{rulec}·}\enspace ${escape(pick(b.specialty, lang))}}\enspace{\color{muted}\itshape ${escape(b.tagline)}}\par
@@ -168,15 +168,17 @@ function body(lang) {
     out += `{\\small ${authors}. \\textit{${escape(p.venue)}}, ${p.year}${p.note ? `. ${tex(p.note, lang)}` : ''}.\\enspace{\\sffamily\\color{ink}${links}}}\\par\n`;
   }
 
-  const prs = cv.opensource.filter((pr) => pr.status !== 'closed');
-  out += `\\cvsection{${L('开源贡献', 'Open Source')}}\n\\begin{itemize}\n`;
-  for (const pr of prs) {
-    const name = pr.name ?? pr.repo.split('/')[1];
-    const status = { merged: L('已合并', 'merged'), open: L('审阅中', 'open') }[pr.status];
-    out += `  \\item \\href{https://github.com/${pr.repo}/pull/${pr.pr}}{\\textbf{${escape(name)}} \\#${pr.pr}}：${tex(pr.title, lang)}\\enspace{\\sffamily\\footnotesize\\color{muted}${status}}\n`;
-  }
-  out += '\\end{itemize}\n';
-  if (!zh) out = out.replace(/\}：/g, '}: ');
+  // Upstream PRs in one line, kept low-key on purpose (same sentence as the website); closed ones are left out.
+  const prLinks = (status) =>
+    cv.opensource
+      .filter((pr) => pr.status === status)
+      .map((pr) => `\\href{https://github.com/${pr.repo}/pull/${pr.pr}}{${escape(pr.name ?? pr.repo.split('/')[1])}}`);
+  const listEn = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+  const [merged, open] = [prLinks('merged'), prLinks('open')];
+  out += `\\cvsection{${L('开源贡献', 'Open Source')}}\n`;
+  out += zh
+    ? `向上游提交过修复：${merged.join('、')}（已合并）${open.length ? `，${open.join('、')}（审阅中）` : ''}。\\par\n`
+    : `Upstream fixes to ${listEn(merged)} (merged)${open.length ? ` and ${listEn(open)} (in review)` : ''}.\\par\n`;
 
   out += `\\cvsection{${L('教育经历', 'Education')}}\n`;
   for (const e of cv.education) {

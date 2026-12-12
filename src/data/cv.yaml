@@ -15,11 +15,11 @@ basics:
   # What the title is about, shown after it on the About page and the PDF header.
   specialty: { zh: LLM 后训练与 RL 训练系统, en: LLM post-training & RL systems }
   tagline: Co-evolving with Algorithms.
-  # One-line research focus for the home page, taken from the summary below.
-  focus: { zh: LLM 后训练 · Agentic RL · RL 训练系统, en: LLM post-training · agentic RL · RL training systems }
+  # Research focus for the home page (website only). Agent harnesses and RSI are current research
+  # interests the owner asked to show (2026-12-12); they are not CV claims.
+  focus: { zh: LLM 后训练 · Agentic RL · Agent Harness · RL Infra · RSI, en: LLM post-training · agentic RL · agent harnesses · RL infra · RSI }
   location: { zh: 北京, en: 'Beijing, China' }
-  # Where the owner can work (confirmed by the owner 2026-12-11).
-  availability: { zh: 可接受异地及远程工作, en: Open to relocation and remote roles }
+  # No "open to relocation" line: the site is for being known and reachable, not a job search (owner, 2026-12-12).
   email: pandeng.yao@outlook.com
   website: https://pandengyao.github.io
   github: pandengyao
@@ -53,8 +53,9 @@ experience:
             en: "**Reward design**: designed multi-dimensional verifiable rewards covering task correctness, format constraints and segmentation/understanding quality; analyzed failure cases (long videos, missed objects, temporal errors, malformed outputs) and iterated on the reward rules and the training data mix."
           - zh: "**效果**：视频理解准确率 SFT 后约 63%，经 RLVR 提升至约 **72%（+9 个百分点）**，复杂场景成功率与稳定性同步提升。"
             en: "**Results**: video understanding accuracy rose from about 63% after SFT to about **72% after RLVR (+9 pp)**, with higher success rates and stability in complex scenes."
+      # This work became the team's KODA-35B model. Role per the site owner (2026-12-12): core R&D, not project owner.
       - name: { zh: 面向 CUDA Kernel 生成的 Agentic RL, en: Agentic RL for CUDA kernel generation }
-        role: Owner
+        role: { zh: 核心研发, en: Core contributor }
         bullets:
           - zh: "**任务建模**：将 CUDA Kernel 生成建模为多轮 Coding Agent RL 任务，模型调用编译 / 执行工具，依据真实的编译、数值校验与性能反馈多轮修改代码。"
             en: "**Task design**: framed CUDA kernel generation as multi-turn coding-agent RL; the model calls compile and execution tools and revises its code over several turns from real compiler, numerical-check and performance feedback."
@@ -245,6 +246,10 @@ opensource:
     title: { zh: 修复 Qwen3-30B-A3B FP8 示例脚本, en: "Fix the Qwen3-30B-A3B FP8 example script" }
 
 awards:
+  # Certificate only: no official results list could be found online (checked 2026-12-12), so no link.
+  - year: 2020
+    title: { zh: 华为软件精英挑战赛（CodeCraft）京津东北赛区 64 强, en: "Huawei CodeCraft (Software Elite Challenge), Top 64, Beijing–Tianjin–Northeast Region" }
+    cv: false
   - year: 2016
     title: { zh: 美国大学生数学建模竞赛（ICM）Meritorious Winner（一等奖）, en: "Interdisciplinary Contest in Modeling (ICM), Meritorious Winner" }
     detail: { zh: E 题，队伍编号 50058, en: "Problem E, team 50058" }

@@ -1,0 +1,67 @@
+---
+/** Highlight cards on the home page: what each piece of work is, my role, and its numbers. */
+import { formatStars, highlights, inline, stars, tx } from '../lib/data';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+// Keep hyphenated model names such as Qwen3.6-35B-A3B on one line.
+const unbroken = (html: string) => html.replace(/[\w.]*\d[\w.]*(?:-[\w.]+)+/g, (m) => `<span class="whitespace-nowrap">${m}</span>`);
+const cards = await Promise.all(
+  highlights.map(async (h) => ({
+    ...h,
+    // A star count that could not be fetched (offline build) is left out rather than shown stale.
+    metrics: (
+      await Promise.all(
+        (h.metrics ?? []).map(async (m) => {
+          const text = { label: m.label[lang], note: m.note?.[lang] };
+          if ('value' in m) return { value: m.value, ...text };
+          const n = await stars(m.stars);
+          return n == null ? null : { value: formatStars(n), ...text };
+        }),
+      )
+    ).filter((m) => m !== null),
+  })),
+);
+---
+
+<ul class="grid gap-4 md:grid-cols-2">
+  {
+    cards.map((h) => (
+      <li class="flex flex-col rounded-xl border border-rule bg-surface p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-[0.8125rem] text-muted">{h.kind[lang]}</span>
+          {h.role && <span class="rounded border border-rule px-1.5 text-[0.75rem] whitespace-nowrap text-muted">{tx(h.role, lang)}</span>}
+        </div>
+        <h3 class="mt-2 font-serif text-[1.1875rem] leading-snug font-semibold tracking-tight text-fg">{tx(h.title, lang)}</h3>
+        <p class="mt-2 text-[0.9375rem] leading-relaxed text-pretty text-fg-2" set:html={unbroken(inline(h.desc, lang))} />
+
+        <div class="mt-auto pt-5">
+          {h.metrics.length > 0 && (
+            <div class="grid grid-cols-2 gap-x-6 border-t border-rule pt-4">
+              {h.metrics.map((m) => (
+                <p class="min-w-0">
+                  <span class="block font-serif text-[1.5rem] leading-none font-semibold tracking-tight text-fg tabular-nums">{m.value}</span>
+                  <span class="mt-1.5 block text-[0.8125rem] leading-snug text-muted">{m.label}</span>
+                  {m.note && <span class="mt-0.5 block text-[0.75rem] leading-snug text-faint">{m.note}</span>}
+                </p>
+              ))}
+            </div>
+          )}
+          {h.links && (
+            <div class="mt-4 flex flex-wrap gap-2">
+              {h.links.map((l) => (
+                <a href={l.url} class="chip" target="_blank" rel="noopener">
+                  {tx(l.label, lang)}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>

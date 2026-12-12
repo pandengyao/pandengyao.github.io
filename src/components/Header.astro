@@ -9,11 +9,15 @@ interface Props {
 
 const { lang, alt } = Astro.props;
 const current = basePath(Astro.url.pathname);
-const items = [
+// About comes last, as on most personal sites. The CV item is the PDF in the reader's language,
+// opened in the browser's viewer; it is hidden on phones, where four items do not fit the bar
+// (the home and About pages link the CV there).
+const items: { key: keyof typeof t.nav; path?: string; pdf?: string }[] = [
   { key: 'notes', path: '/notes/' },
   { key: 'projects', path: '/projects/' },
+  { key: 'cv', pdf: `/cv/pandeng-yao-cv-${lang}.pdf` },
   { key: 'about', path: '/about/' },
-] as const;
+];
 // Below 380px everything gets a little tighter so the bar fits a 320px screen.
 const iconButton =
   'grid size-8 shrink-0 place-items-center rounded-md text-muted transition-colors hover:bg-bg-soft hover:text-fg max-[379px]:size-[1.875rem]';
@@ -34,23 +38,32 @@ const iconButton =
 
     <nav class="flex items-center gap-0.5 max-[379px]:gap-0 sm:gap-1" aria-label="Main">
       {
-        items.map((item) => {
-          const active = current.startsWith(item.path);
-          return (
+        items.map((item) =>
+          item.pdf ? (
             <a
-              href={localePath(lang, item.path)}
-              class:list={[
-                'relative rounded-md px-2 py-1.5 text-[0.9375rem] whitespace-nowrap transition-colors max-[379px]:px-1 max-[379px]:text-[0.875rem] sm:px-2.5',
-                active
-                  ? 'text-fg after:absolute after:inset-x-2 after:-bottom-[0.6rem] after:h-[1.5px] after:rounded-full after:bg-accent max-[379px]:after:inset-x-1 sm:after:inset-x-2.5'
-                  : 'text-muted hover:text-fg',
-              ]}
-              aria-current={active ? 'page' : undefined}
+              href={item.pdf}
+              target="_blank"
+              rel="noopener"
+              class="rounded-md px-2 py-1.5 text-[0.9375rem] whitespace-nowrap text-muted transition-colors hover:text-fg max-sm:hidden sm:px-2.5"
+              title={`${t.nav[item.key][lang]} (PDF)`}
             >
               {t.nav[item.key][lang]}
             </a>
-          );
-        })
+          ) : (
+            <a
+              href={localePath(lang, item.path!)}
+              class:list={[
+                'relative rounded-md px-2 py-1.5 text-[0.9375rem] whitespace-nowrap transition-colors max-[379px]:px-1 max-[379px]:text-[0.875rem] sm:px-2.5',
+                current.startsWith(item.path!)
+                  ? 'text-fg after:absolute after:inset-x-2 after:-bottom-[0.6rem] after:h-[1.5px] after:rounded-full after:bg-accent max-[379px]:after:inset-x-1 sm:after:inset-x-2.5'
+                  : 'text-muted hover:text-fg',
+              ]}
+              aria-current={current.startsWith(item.path!) ? 'page' : undefined}
+            >
+              {t.nav[item.key][lang]}
+            </a>
+          ),
+        )
       }
 
       <span class="mx-1.5 hidden h-4 w-px bg-rule sm:block" aria-hidden="true"></span>
