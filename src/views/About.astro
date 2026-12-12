@@ -27,8 +27,8 @@ const L = {
   contact: zh ? '联系方式' : 'Contact',
 };
 const pdfs = [
-  { label: zh ? '中文简历' : 'Chinese CV', href: '/cv/pandeng-yao-cv-zh.pdf', download: 'Pandeng_Yao_简历.pdf' },
-  { label: zh ? '英文简历' : 'English CV', href: '/cv/pandeng-yao-cv-en.pdf', download: 'Pandeng_Yao_CV.pdf' },
+  { label: zh ? '中文简历' : 'Chinese CV', href: '/cv/pandeng-yao-cv-zh.pdf' },
+  { label: zh ? '英文简历' : 'English CV', href: '/cv/pandeng-yao-cv-en.pdf' },
 ];
 if (!zh) pdfs.reverse();
 ---
@@ -61,8 +61,9 @@ if (!zh) pdfs.reverse();
         <div id="cv" class="mt-7 flex scroll-mt-24 flex-wrap items-center gap-3">
           {
             pdfs.map((p, i) => (
-              <a href={p.href} download={p.download} class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']}>
-                <Icon name="download" size={15} />
+              // Opens in the browser's PDF viewer, which has its own download button.
+              <a href={p.href} target="_blank" rel="noopener" class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']}>
+                <Icon name="external" size={15} />
                 {p.label}
               </a>
             ))

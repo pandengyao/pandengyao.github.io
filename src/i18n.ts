@@ -63,7 +63,6 @@ export const t = {
   backHome: { zh: '回到首页', en: 'Back home' },
   copy: { zh: '复制', en: 'Copy' },
   copied: { zh: '已复制', en: 'Copied' },
-  downloadCv: { zh: '下载简历 PDF', en: 'Download CV (PDF)' },
 } as const;
 
 /**
